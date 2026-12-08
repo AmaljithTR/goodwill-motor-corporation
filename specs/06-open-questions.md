@@ -12,3 +12,10 @@
 | 9 | How many staff edit products? | Up to 5 |
 | 10 | English only? | Yes |
 | 11 | Business hours? | Placeholder |
+| 12 | Are receipts enough, or do you need GST tax invoices (GSTIN, HSN codes, CGST/SGST split)? | Simple receipt; confirm with their accountant |
+| 13 | Which printer: A4 or 80 mm thermal (model)? | Support both |
+| 14 | Should receipts reduce stock? | No stock tracking |
+| 15 | What may staff do that only the owner should (prices, voiding receipts)? | Owner only for both |
+| 16 | Astro or React Router with Hono? (see architecture) | Undecided |
+| 17 | Who owns the GitHub repo after handover? | To agree in the proposal |
+| 18 | Warranty, returns and terms wording? | Customer to provide |

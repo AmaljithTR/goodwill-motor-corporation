@@ -15,15 +15,18 @@ Precision parts, shown like precision parts. The signature element is a working 
 
 - **Type:** Archivo variable (expanded for headings, normal for text); IBM Plex Mono for part numbers. Both self-hosted, SIL Open Font License.
 - **Shape:** pill-ended buttons and search, taken from the outline around the logo.
-- **Motion:** belt drive and brand strip only; both stop for reduced-motion users.
-- **Contact:** one floating button, bottom right on every public screen, opens WhatsApp, Call and Email; closes on a second tap, outside tap or Escape. On product pages the message names the part.
-- **Screens:** Home, Catalogue, Product, Brands, About, Contact, search overlay, enquiry list, Admin (products, editor, categories, import, activity).
+- **Navigation:** floating glass pill bar; light and dark themes (follows the device, with a toggle).
+- **Motion:** belt drive, aurora backdrop with pointer tilt, brand strip, scroll-driven exploded bearing, scroll-filled tagline, card spotlight, page transitions with the part image carrying over. All reduce or stop for reduced-motion users.
+- **Contact:** one floating button, bottom right on every public screen, opens WhatsApp, Call and Email. On product pages the message names the part.
+- **Public screens:** Home, Catalogue, Product, Brands, About, Contact, search overlay, enquiry list.
+- **Admin portal (`admin.html`):** email-code sign-in, Dashboard, Products, Categories, Brands, Receipts (A4 and 80 mm print), Activity, Settings. Calmer than the public site.
+- **Chart colours:** #1F56D8, #1BAF7A, #EDA100 (colour-blind checked; legend and table view provided).
 
 ## Placeholders to replace
 - Logo is extracted from the signboard photo; use the original vector file in the build.
 - Part artwork is illustrative; use real product photos.
 - Products, part numbers, categories and company story are samples.
-- "Admin demo" appears in the menu only for the preview.
+- Admin sign-in is simulated: no email is sent. Analytics figures and prices are samples.
 
 ## Note for build
 The animated hero and fonts must stay within the budgets in `specs/04-security-performance.md` (inline SVG, subset fonts).

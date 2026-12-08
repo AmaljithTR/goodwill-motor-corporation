@@ -14,7 +14,8 @@ How: server HTML, edge caching, responsive WebP with set dimensions, lazy loadin
 
 ## Security controls
 - Admin behind Cloudflare Access with an allow-list of staff emails; the Worker also verifies the Access token on every admin request. Disable alternate hostnames (`workers.dev`, previews) or protect them too.
-- No public write endpoints in v1.
+- One public write endpoint (anonymous events): fixed list of event types, length limits, rate limited.
+- Receipts hold customer names and phones: collect only what is needed, admin access only, covered in the privacy notice, agreed retention period.
 - Parameterised queries only; escape search syntax; validate all input with Zod.
 - Same-origin check on every admin write.
 - Uploads: JPEG/PNG/WebP only, verified by content, size-capped, renamed; no SVG.
@@ -23,9 +24,11 @@ How: server HTML, edge caching, responsive WebP with set dimensions, lazy loadin
 - Rate limit search; Cloudflare WAF and bot protection on.
 - Secrets in Cloudflare/GitHub secret stores; dependency alerts and lockfile; two-factor login on all owner accounts.
 - Nightly database backup to R2, restore tested before launch.
-- Personal data: none collected in v1; analytics without cookies.
+- Public visitors: no personal data stored; analytics without cookies. Search terms are stored only as counts, with long digit strings removed.
 
 "Peak" here means meeting these measurable controls. No system is risk free, so dependency updates and a periodic review are part of maintenance.
+
+- Roles are enforced on the server for every admin request, not only hidden in the screens.
 
 ## Ownership
 Domain and Cloudflare account are registered to the customer; we are added as members.

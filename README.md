@@ -1,12 +1,13 @@
 # Goodwill Motor Corporation: Website
 
-Product catalogue website with enquiry by phone, WhatsApp and email, plus a staff admin for managing products.
+Product catalogue website with enquiry by phone, WhatsApp and email, plus a separate staff admin portal for the catalogue, receipts and analytics.
 
-**Status:** Planning and design (draft v0.1, 8 Dec 2026). No application code until the specs and design are approved.
+**Status:** Planning and design (draft v0.3, 8 Dec 2026). Design direction liked; screens listed in `specs/07-design-gaps.md` still to be added. Framework choice open. No application code until the specs and design are approved.
 
 | Read | For |
 |---|---|
-| [design/prototype.html](design/prototype.html) | Clickable design. Open in a browser. |
+| [design/prototype.html](design/prototype.html) | Public website design. Open in a browser. |
+| [design/admin.html](design/admin.html) | Admin portal design (demo sign-in shown on screen) |
 | [design/design-system.md](design/design-system.md) | Colours, type, components, screens |
 | [specs/00-principles.md](specs/00-principles.md) | Rules every feature must meet |
 | [specs/01-requirements.md](specs/01-requirements.md) | What we are building |
@@ -15,6 +16,8 @@ Product catalogue website with enquiry by phone, WhatsApp and email, plus a staf
 | [specs/04-security-performance.md](specs/04-security-performance.md) | Targets and controls |
 | [specs/05-delivery-plan.md](specs/05-delivery-plan.md) | Phases and timeline |
 | [specs/06-open-questions.md](specs/06-open-questions.md) | To settle with the customer |
+| [specs/07-design-gaps.md](specs/07-design-gaps.md) | Screens and features not yet in the design |
+| [specs/08-future-shop.md](specs/08-future-shop.md) | Adding online shopping later |
 
 ## Spec-driven workflow
 1. **Specify**: write `specs/features/NNN-name/spec.md` (user stories, acceptance criteria).
