@@ -1,20 +1,29 @@
-# Design direction (draft)
-Taken from the shop signboard so the site feels like the same business.
+# Design direction (v0.2)
+
+## Idea
+Precision parts, shown like precision parts. The signature element is a working belt drive in the hero: pulleys turn at matching surface speed, echoing the power transmission kits displayed at the shop.
 
 | Token | Value | Use |
 |---|---|---|
-| Ink | #14213D | Text, header, footer |
-| Blue | #2457C5 | Primary actions, links |
-| Sky | #36A9D6 | Gradient start, highlights |
-| Indigo | #3B3FB6 | Gradient end |
-| Mist | #F3F6FA | Page background |
-| WhatsApp green | #137A4B | WhatsApp action only |
+| Night | #06122A | Hero, footer, admin rail |
+| Cobalt | #1F56D8 | Primary actions, links |
+| Cyan | #38BDE8 | Gradient start, focus ring |
+| Violet | #3F3AC0 | Gradient end |
+| Paper | #F4F6FB | Page background |
+| Ink | #0C1A36 | Text |
+| WhatsApp green | #0F7A46 | WhatsApp action only |
 
-Colours are estimated from a photo; replace with values from the logo file.
+- **Type:** Archivo variable (expanded for headings, normal for text); IBM Plex Mono for part numbers. Both self-hosted, SIL Open Font License.
+- **Shape:** pill-ended buttons and search, taken from the outline around the logo.
+- **Motion:** belt drive and brand strip only; both stop for reduced-motion users.
+- **Mobile:** floating WhatsApp / Call / Email dock.
+- **Screens:** Home, Catalogue, Product, Brands, About, Contact, search overlay, enquiry list, Admin (products, editor, categories, import, activity).
 
-- **Type:** system font in the prototype; one self-hosted family in build. Part numbers in monospace.
-- **Signature shape:** the rounded-end outline around the wordmark, reused for the search bar and primary buttons.
-- **Mobile:** fixed Call / WhatsApp / Email bar at the bottom.
-- **Screens in prototype:** Home, Catalogue, Product, Enquiry list, Brands, About, Contact, Admin (list, edit, import).
-- Logo is a text placeholder, brand names are text, and all products are sample data.
-- "Staff admin" is in the menu only so the demo can reach it; the live site will not link to it.
+## Placeholders to replace
+- Logo is extracted from the signboard photo; use the original vector file in the build.
+- Part artwork is illustrative; use real product photos.
+- Products, part numbers, categories and company story are samples.
+- "Admin demo" appears in the menu only for the preview.
+
+## Note for build
+The animated hero and fonts must stay within the budgets in `specs/04-security-performance.md` (inline SVG, subset fonts).
