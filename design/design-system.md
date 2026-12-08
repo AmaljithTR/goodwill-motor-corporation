@@ -16,7 +16,7 @@ Precision parts, shown like precision parts. The signature element is a working 
 - **Type:** Archivo variable (expanded for headings, normal for text); IBM Plex Mono for part numbers. Both self-hosted, SIL Open Font License.
 - **Shape:** pill-ended buttons and search, taken from the outline around the logo.
 - **Motion:** belt drive and brand strip only; both stop for reduced-motion users.
-- **Mobile:** floating WhatsApp / Call / Email dock.
+- **Contact:** one floating button, bottom right on every public screen, opens WhatsApp, Call and Email; closes on a second tap, outside tap or Escape. On product pages the message names the part.
 - **Screens:** Home, Catalogue, Product, Brands, About, Contact, search overlay, enquiry list, Admin (products, editor, categories, import, activity).
 
 ## Placeholders to replace
