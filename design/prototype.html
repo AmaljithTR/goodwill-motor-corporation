@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Goodwill Motor Corporation: design prototype</title>
+<style>
+:root{--ink:#14213d;--blue:#2457c5;--sky:#36a9d6;--indigo:#3b3fb6;--mist:#f3f6fa;--line:#dbe3ee;--muted:#55627a;--wa:#137a4b;--grad:linear-gradient(95deg,var(--sky),var(--blue) 60%,var(--indigo))}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--mist);line-height:1.5}
+a{color:var(--blue);text-decoration:none}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}
+.note{background:#fff4d6;font-size:13px;text-align:center;padding:5px 10px}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;gap:24px;min-height:68px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.logo{font-weight:800;font-size:23px;color:var(--blue);line-height:1;margin-right:auto}
+.logo small{display:block;font-size:9.5px;font-weight:500;letter-spacing:.28em;color:var(--muted);margin-top:4px}
+nav{display:flex;gap:20px;flex-wrap:wrap}nav a{color:var(--ink);font-size:15px}
+.btn{display:inline-block;border:0;border-radius:99px;padding:10px 20px;font:600 14px inherit;font-family:inherit;cursor:pointer;background:var(--grad);color:#fff}
+.btn.wa{background:var(--wa)}.btn.alt{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--blue)}
+.hero{background:#fff;padding:56px 0 44px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(28px,4.5vw,46px);line-height:1.12;letter-spacing:-.02em;max-width:17ch}
+h2{font-size:22px;margin:40px 0 16px}
+.sub{color:var(--muted);margin:12px 0 26px;max-width:52ch}
+.search{display:flex;max-width:640px;border:3px solid transparent;border-radius:99px;background:linear-gradient(#fff,#fff) padding-box,var(--grad) border-box;padding:4px}
+.search input{flex:1;border:0;outline:0;font-size:16px;padding:8px 16px;min-width:0;background:none}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;color:var(--ink);display:block}
+a.card:hover{border-color:var(--blue)}
+.ph{background:var(--mist);border-radius:10px;aspect-ratio:4/3;display:grid;place-items:center;color:#8a97ad;font-size:12px;margin-bottom:12px}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}.chips a{background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 18px;color:var(--ink);font-weight:600;font-size:14px}
+.chips a.on{background:var(--ink);color:#fff}
+.cols{display:grid;grid-template-columns:230px 1fr;gap:24px;margin-top:24px;align-items:start}
+.side a{display:block;padding:4px 0;color:var(--ink);font-size:14px}.side a.on{color:var(--blue);font-weight:700}.side .s{padding-left:14px;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:20px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.table{background:#fff;border:1px solid var(--line);border-radius:14px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 4px}
+input.f,select.f,textarea.f{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:15px inherit;font-family:inherit;background:#fff}
+.link{background:none;border:0;color:var(--blue);cursor:pointer;font-size:14px;margin-right:10px}
+footer{background:var(--ink);color:#c9d3e8;margin-top:56px;padding:32px 0;font-size:14px}footer a{color:#fff}
+.bar{display:none}
+@media(max-width:720px){.cols,.two{grid-template-columns:1fr}.side{display:flex;flex-wrap:wrap;gap:0 14px}.side .s{padding-left:0}.grid{grid-template-columns:1fr 1fr;gap:10px}.card{padding:11px}nav{gap:14px;width:100%}header{position:static}
+.bar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:8px;text-align:center}footer{padding-bottom:90px}}
+</style>
+</head>
+<body>
+<div class="note">Design prototype with sample products. Not the live website.</div>
+<header><div class="wrap">
+<a class="logo" href="#/">GOODWILL<small>MOTOR CORPORATION</small></a>
+<nav><a href="#/catalog">Products</a><a href="#/brands">Brands</a><a href="#/about">About</a><a href="#/contact">Contact</a><a href="#/list">Enquiry list (<span id="n">0</span>)</a><a href="#/admin">Staff admin</a></nav>
+</div></header>
+<main id="app"></main>
+<footer><div class="wrap"><b>Goodwill Motor Corporation</b>. We serve differently...<br>40/3288, PJ Antony Road, Palarivattom, Cochin 682025, Kerala, India<br><a href="tel:+914847965816">+91 484 7965816</a> · <a href="tel:+919645765816">+91 96457 65816</a> · <a href="mailto:goodwillmotorcorporation@gmail.com">goodwillmotorcorporation@gmail.com</a></div></footer>
+<div class="bar" id="bar"></div>
+<script>
+const PHONE='+919645765816',MAIL='goodwillmotorcorporation@gmail.com';
+const cats={'Belts and transmission':['Timing belts','Drive belts','Tensioners'],'Bearings':['Wheel bearings','Clutch bearings'],'Cooling':['Water pumps','Hoses'],'Electrical':['Lighting','Horns']};
+const brands=['Gates','NBC','Hi-Q','Acey','Hilux','GMB','Sheller','MDS','Toyo','Prag','VIR'];
+const P=(id,name,sub,brand,status='Published')=>({id,name,sub,brand,part:'SAMPLE-'+(1000+id),status});
+let items=[P(1,'Timing belt kit','Timing belts','Gates'),P(2,'Poly-V drive belt','Drive belts','Gates'),P(3,'Belt tensioner','Tensioners','GMB'),P(4,'Front wheel bearing','Wheel bearings','NBC'),P(5,'Clutch release bearing','Clutch bearings','NBC'),P(6,'Water pump assembly','Water pumps','GMB'),P(7,'Radiator hose','Hoses','Gates'),P(8,'LED headlamp bulb','Lighting','Hi-Q'),P(9,'Twin-tone horn set','Horns','Hi-Q','Draft')];
+let list=[],term='';
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+const catOf=s=>Object.keys(cats).find(c=>cats[c].includes(s));
+const pub=()=>items.filter(p=>p.status==='Published');
+const wa=t=>`https://wa.me/${PHONE.slice(1)}?text=${encodeURIComponent(t)}`;
+const mail=t=>`mailto:${MAIL}?subject=${encodeURIComponent('Product enquiry')}&body=${encodeURIComponent(t)}`;
+const acts=t=>`<a class="btn wa" target="_blank" rel="noopener" href="${wa(t)}">WhatsApp</a><a class="btn" href="tel:${PHONE}">Call</a><a class="btn alt" href="${mail(t)}">Email</a>`;
+const card=p=>`<a class="card" href="#/product/${p.id}"><div class="ph">Product photo</div><b>${esc(p.name)}</b><div class="mono">${esc(p.part)}</div><div class="mono">${esc(p.brand)}</div></a>`;
+const grid=a=>a.length?`<div class="grid">${a.map(card).join('')}</div>`:'<p class="card">No match. Send us the part number on WhatsApp and we will check.</p>';
+const searchBox=()=>`<form class="search" onsubmit="event.preventDefault();term=this.q.value.trim();location.hash='#/catalog';render()"><input name="q" aria-label="Search products" placeholder="Part number, product or brand" value="${esc(term)}"><button class="btn">Search</button></form>`;
+const match=p=>!term||norm([p.name,p.part,p.brand,p.sub,catOf(p.sub)].join(' ')).includes(norm(term));
+const head=(t,s='')=>`<div class="wrap"><h2>${t}</h2>${s}</div>`;
+const admin=t=>`<h2>${t}</h2><div class="acts"><a class="btn alt" href="#/admin">Products</a><a class="btn alt" href="#/admin/edit/0">Add product</a><a class="btn alt" href="#/admin/import">Import / export</a></div>`;
+const views={
+home:()=>`<section class="hero"><div class="wrap"><h1>Genuine automotive parts from brands you trust</h1><p class="sub">Authorised distributor in Palarivattom, Cochin. Search by part number, then enquire by WhatsApp, phone or email.</p>${searchBox()}</div></section>
+<div class="wrap"><h2>Shop by category</h2><div class="grid">${Object.entries(cats).map(([c,s])=>`<a class="card" href="#/catalog/${encodeURIComponent(c)}"><b>${c}</b><div class="mono">${s.join(', ')}</div></a>`).join('')}</div>
+<h2>Authorised distributor for</h2><div class="chips">${brands.map(b=>`<a href="#/brand/${b}">${b}</a>`).join('')}</div><h2>Featured products</h2>${grid(pub().slice(0,4))}</div>`,
+catalog:(sel='')=>{const a=pub().filter(p=>match(p)&&(!sel||p.sub===sel||catOf(p.sub)===sel));const l=(v,t,c='')=>`<a class="${c} ${sel===v?'on':''}" href="#/catalog/${encodeURIComponent(v)}">${t}</a>`;
+return `<div class="wrap" style="padding-top:24px">${searchBox()}<div class="cols"><aside class="side">${l('','All products')}${Object.entries(cats).map(([c,s])=>l(c,`<b>${c}</b>`)+s.map(x=>l(x,x,'s')).join('')).join('')}</aside><div><p class="mono">${a.length} result(s)${term?` for "${esc(term)}" <button class="link" onclick="term='';render()">Clear</button>`:''}</p>${grid(a)}</div></div></div>`},
+brand:b=>head(esc(b),grid(pub().filter(p=>p.brand===b))),
+brands:()=>head('Our brands',`<div class="chips">${brands.map(b=>`<a href="#/brand/${b}">${b}</a>`).join('')}</div>`),
+product:id=>{const p=items.find(x=>x.id==id);if(!p)return head('Product not found');const t=`Hello, I would like to enquire about ${p.name} (${p.brand}, part no. ${p.part}).`;
+return `<div class="wrap"><p class="mono" style="margin-top:20px">${catOf(p.sub)} / ${p.sub}</p><div class="two"><div class="card"><div class="ph">Product photo gallery</div></div><div><h1>${esc(p.name)}</h1><p class="mono">Part no. ${esc(p.part)} · ${esc(p.brand)}</p><div class="acts">${acts(t)}</div><button class="btn alt" onclick="add(${p.id})">${list.includes(p.id)?'Added to enquiry list':'Add to enquiry list'}</button><h2>Details</h2><p class="sub">Description, specifications and compatible vehicles appear here.</p></div></div><h2>Related products</h2>${grid(pub().filter(x=>x.id!=p.id&&catOf(x.sub)===catOf(p.sub)))}</div>`},
+list:()=>{const a=items.filter(p=>list.includes(p.id));const t='Hello, I would like to enquire about:\n'+a.map(p=>`- ${p.name} (${p.brand}, ${p.part})`).join('\n');
+return head('Enquiry list',a.length?`<div class="table"><table>${a.map(p=>`<tr><td>${esc(p.name)}</td><td class="mono">${esc(p.part)}</td><td><button class="link" onclick="add(${p.id})">Remove</button></td></tr>`).join('')}</table></div><div class="acts">${acts(t)}</div>`:'<p class="sub">Add parts from product pages to send them in one message.</p><a class="btn" href="#/catalog">Browse products</a>')},
+about:()=>head('About us','<p class="sub">Goodwill Motor Corporation is an authorised distributor of automotive parts based in Cochin, Kerala. Company history, strengths and service area go here (text from the customer).</p><p><i>We serve differently...</i></p>'),
+contact:()=>head('Contact us',`<div class="two"><div class="card"><b>Visit</b><p>40/3288, PJ Antony Road, Palarivattom,<br>Cochin 682025, Kerala, India</p><p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Goodwill+Motor+Corporation+PJ+Antony+Road+Palarivattom">Open in Google Maps</a></p><p class="mono">Business hours: to be confirmed</p></div><div class="card"><b>Enquire</b><p>+91 484 7965816<br>+91 96457 65816<br>${MAIL}</p><div class="acts">${acts('Hello, I have a product enquiry.')}</div></div></div>`),
+admin:(page,id)=>{let h;
+if(page==='edit'){const p=items.find(x=>x.id==id)||{id:0,name:'',part:'',brand:brands[0],sub:'Timing belts',status:'Draft'};const opt=(a,v)=>a.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('');
+h=admin(p.id?'Edit product':'Add product')+`<form class="card" style="max-width:560px" onsubmit="event.preventDefault();save(${p.id},this)"><label>Name<input class="f" name="n" required value="${esc(p.name)}"></label><label>Part number<input class="f" name="part" required value="${esc(p.part)}"></label><label>Brand<select class="f" name="brand">${opt(brands,p.brand)}</select></label><label>Sub-category<select class="f" name="sub">${opt(Object.values(cats).flat(),p.sub)}</select></label><label>Description<textarea class="f" rows="3"></textarea></label><label>Photos<input class="f" type="file" multiple accept="image/jpeg,image/png,image/webp"></label><label>Status<select class="f" name="status">${opt(['Draft','Published','Archived'],p.status)}</select></label><div class="acts"><button class="btn">Save product</button></div></form>`}
+else if(page==='import')h=admin('Import and export')+`<div class="card" style="max-width:560px"><b>1. Download the template</b><p class="sub">Columns: part number, name, brand, category, sub-category, description, status.</p><b>2. Upload the filled file</b><p><input class="f" type="file" accept=".csv,.xlsx"></p><p class="sub">3. Check the preview and errors, then confirm.<br>(Not active in the prototype.)</p></div>`;
+else h=admin('Products')+`<div class="table"><table><tr><th>Name</th><th>Part number</th><th>Brand</th><th>Sub-category</th><th>Status</th><th></th></tr>${items.map(p=>`<tr><td>${esc(p.name)}</td><td class="mono">${esc(p.part)}</td><td>${p.brand}</td><td>${p.sub}</td><td>${p.status}</td><td><a class="link" href="#/admin/edit/${p.id}">Edit</a><button class="link" onclick="archive(${p.id})">${p.status==='Archived'?'Restore':'Archive'}</button></td></tr>`).join('')}</table></div>`;
+return `<div class="wrap">${h}<p class="mono" style="margin-top:12px">Staff sign in first (email code or Google). Skipped in this prototype.</p></div>`}
+};
+function add(id){list=list.includes(id)?list.filter(x=>x!==id):[...list,id];render()}
+function archive(id){const p=items.find(x=>x.id===id);p.status=p.status==='Archived'?'Draft':'Archived';render()}
+function save(id,f){const d={name:f.elements.n.value,part:f.elements.part.value,brand:f.elements.brand.value,sub:f.elements.sub.value,status:f.elements.status.value};if(id)Object.assign(items.find(x=>x.id===id),d);else items.push({id:Math.max(...items.map(x=>x.id))+1,...d});location.hash='#/admin'}
+function render(){const [v,a,b]=location.hash.slice(2).split('/').map(decodeURIComponent);app.innerHTML=(views[v]||views.home)(a,b);$('#n').textContent=list.length;$('#bar').innerHTML=acts('Hello, I have a product enquiry.')}
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});render();
+</script>
+</body>
+</html>
