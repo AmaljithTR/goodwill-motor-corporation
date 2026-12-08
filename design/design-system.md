@@ -30,3 +30,10 @@ Precision parts, shown like precision parts. The signature element is a working 
 
 ## Note for build
 The animated hero and fonts must stay within the budgets in `specs/04-security-performance.md` (inline SVG, subset fonts).
+
+## Alternative direction: v2 (`prototype-v2.html`, `admin-v2.html`)
+Final choice between v1 and v2 is pending.
+- Charcoal background, Goodwill blue hero panel with dot texture and rising glow.
+- Dashed section rules, thin-bordered grids, dotted rotating wheel bearing, tabbed brand window, category selector.
+- Dark by default with a light toggle. Layout ideas were inspired by cloudflare.com; colours, text and graphics are our own.
+- Same features and sample data as v1.

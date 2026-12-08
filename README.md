@@ -2,12 +2,14 @@
 
 Product catalogue website with enquiry by phone, WhatsApp and email, plus a separate staff admin portal for the catalogue, receipts and analytics.
 
-**Status:** Planning and design (draft v0.3, 8 Dec 2026). Design direction liked; screens listed in `specs/07-design-gaps.md` still to be added. Framework choice open. No application code until the specs and design are approved.
+**Status:** Planning and design (draft v0.3, 8 Dec 2026). Two design directions (v1 and v2), final choice pending; screens listed in `specs/07-design-gaps.md` still to be added. Framework choice open. No application code until the specs and design are approved.
 
 | Read | For |
 |---|---|
 | [design/prototype.html](design/prototype.html) | Public website design. Open in a browser. |
 | [design/admin.html](design/admin.html) | Admin portal design (demo sign-in shown on screen) |
+| [design/prototype-v2.html](design/prototype-v2.html) | Alternative v2: public website (charcoal, framed layout) |
+| [design/admin-v2.html](design/admin-v2.html) | Alternative v2: admin portal |
 | [design/design-system.md](design/design-system.md) | Colours, type, components, screens |
 | [specs/00-principles.md](specs/00-principles.md) | Rules every feature must meet |
 | [specs/01-requirements.md](specs/01-requirements.md) | What we are building |
