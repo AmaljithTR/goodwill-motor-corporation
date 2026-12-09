@@ -210,3 +210,27 @@ body:has(.pbar) .fab{display:none}
 @media(max-width:1100px){.hero .chip{min-height:44px;font-size:13.5px}.hero .search input{height:44px}.hero .search .btn{min-height:44px}}
 .hero .find{max-width:none}.hero .search{max-width:560px}
 @media(min-width:1101px){.hero .chips{max-width:680px;flex-wrap:nowrap}}
+
+.femail-m{display:none}
+/* ---- Phones only (700px and below) ---- */
+@media(max-width:700px){
+  /* Hero: the gradient headline word vanishes on iPhone Safari when it is split into letters, so use a solid colour here. */
+  .hero h1 .accent,.hero h1 .accent *{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:var(--cobalt)!important;color:var(--cobalt)!important}
+  .hero .lead{font-size:15px}
+  .hero .search{padding:3px 3px 3px 14px}.hero .search input{font-size:15px;height:38px}.hero .search .btn{min-height:38px;padding:0 16px;font-size:13.5px}
+  .hero .chips{gap:6px;margin-top:10px}.hero .chip{min-height:36px;font-size:13px;padding:0 12px}
+  .hero .cta-row .btn{min-height:44px;font-size:14.5px;padding:0 20px}.hero .cta-row{margin-top:18px;gap:10px}
+  /* How it works: just the three blocks, nothing highlighted, no phone mock-up. */
+  .steps .phone{display:none}
+  .srow,.srow.on{opacity:1!important;transform:none!important;border-color:var(--line)!important;box-shadow:none!important}
+  .srow.on .num{background:color-mix(in srgb,var(--cobalt) 12%,transparent)!important;color:var(--cobalt)!important}
+  /* Footer */
+  .fgrid{grid-template-columns:1fr 1fr!important;gap:18px 16px}
+  .fgrid>div:first-child{grid-column:1/-1}.fgrid>div:last-child{grid-column:auto}
+  .fgrid img{height:42px}.fgrid>div:first-child p{margin-top:8px!important;font-size:14px;max-width:none!important}
+  .fgrid h4{margin-bottom:2px}.fgrid a{min-height:40px;font-size:15px}
+  .femail-d{display:none!important}
+  .fgrid .femail-m{display:flex;grid-column:1/-1;align-items:center;gap:10px;min-height:46px;padding:0 16px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink);font-size:14px;overflow-wrap:anywhere}.femail-m svg{color:var(--cobalt);flex:none}
+  .legal{margin-top:20px!important;padding:16px 0 22px!important;gap:2px!important}
+  .legal a{min-height:40px}
+}
