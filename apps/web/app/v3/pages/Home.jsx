@@ -4,7 +4,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import SplitText from "../rb/SplitText.jsx";
 import CountUp from "../rb/CountUp.jsx";
-import TextType from "../rb/TextType.jsx";
 import Magnet from "../rb/Magnet.jsx";
 import { LogoLoop } from "../rb/LogoLoop.jsx";
 import SpotlightCard from "../rb/SpotlightCard.jsx";
@@ -42,7 +41,6 @@ function Hero() {
           <a className="btn line" href={"tel:" + site.phones[0].tel}><I.phone />Call the counter</a>
         </div>
         <ul className="trust" aria-label="Why customers choose us"><li><I.shield />Authorised distributor for every brand</li><li><I.bolt />Fit and stock confirmed before you travel</li><li><I.phone />Three phone lines, WhatsApp and email</li></ul>
-        <p className="typed">Try searching for <b><TextType text={QUICK} typingSpeed={55} pauseDuration={1500} deletingSpeed={30} showCursor cursorCharacter="|" startOnVisible={false} /></b></p>
       </div>
       <div className="scroll" aria-hidden="true" />
     </section>
