@@ -360,3 +360,36 @@ test.describe("loaders", () => {
     await expect(page.locator("form.hsearch.light button .spin")).toHaveCount(0);
   });
 });
+
+test.describe("New design preview (/v3) and the design switch", () => {
+  test("classic header offers the new design and keeps the page", async ({ page }) => {
+    await page.goto("/brands");
+    await page.locator("header .try-new").first().click();
+    await expect(page).toHaveURL(/\/v3\/brands$/);
+    await expect(page.getByRole("heading", { name: "Our brands" })).toBeVisible({ timeout: 15000 });
+  });
+
+  test("new design navigates between pages and links back to classic", async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.goto("/v3");
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible({ timeout: 15000 });
+    for (const [label, url, h1] of [["Brands", /\/v3\/brands$/, "Our brands"], ["Products", /\/v3\/products$/, "All products"], ["Contact", /\/v3\/contact$/, "Contact"]] as const) {
+      await page.locator("header nav").getByRole("link", { name: label, exact: true }).click();
+      await expect(page).toHaveURL(url);
+      await expect(page.getByRole("heading", { name: h1 })).toBeVisible({ timeout: 10000 });
+    }
+    await page.locator("header .switch").click();
+    await expect(page).toHaveURL(/\/contact$/);
+    await expect(page).not.toHaveURL(/v3/);
+    expect(errors).toEqual([]);
+  });
+
+  test("a direct visit to a new-design product page works and is not indexed", async ({ page, request }) => {
+    await page.goto("/v3/brands/gates");
+    await expect(page.getByRole("heading", { name: "Gates" }).first()).toBeVisible({ timeout: 15000 });
+    expect(await page.locator('meta[name="robots"]').getAttribute("content")).toContain("noindex");
+    const robots = await (await request.get("/robots.txt")).text();
+    expect(robots).toContain("Disallow: /v3");
+  });
+});

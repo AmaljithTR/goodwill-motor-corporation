@@ -22,6 +22,9 @@ export function Header() {
     return () => { document.removeEventListener("keydown", onKey); document.removeEventListener("pointerdown", onTap); };
   }, []);
 
+  // Same page in the new design. A plain link on purpose: each design loads in a fresh document so their styles never mix.
+  const newHref = pathname === "/about" ? "/v3" : "/v3" + (pathname === "/" ? "" : pathname) + (pathname === "/products" ? search : "");
+
   return (
     <header className="top">
       <div className="bar">
@@ -33,6 +36,7 @@ export function Header() {
           <Icon name="search" />
           <input name="q" type="search" placeholder="Search products" aria-label="Search products" autoComplete="off" />
         </Form>
+        <a className="try-new" href={newHref}>Try new design</a>
         <ThemeToggle />
         <details className="menu" ref={menu}>
           <summary aria-label="Menu"><Icon name="menu" /></summary>
@@ -42,6 +46,7 @@ export function Header() {
               <input name="q" type="search" placeholder="Search products" aria-label="Search products" autoComplete="off" />
             </Form>
             {links.map(([label, to]) => <NavLink key={to} to={to} end={to === "/"}>{label}</NavLink>)}
+            <a className="try-new" href={newHref}>Try new design</a>
           </div>
         </details>
       </div>

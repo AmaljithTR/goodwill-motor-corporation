@@ -202,3 +202,8 @@ html{-webkit-tap-highlight-color:transparent}
 .stage.sk{color:transparent}.sk-l1{height:14px;width:80%;margin-top:4px}.sk-l2{height:12px;width:50%;margin-top:6px}.sk-btn{height:40px;border-radius:99px;margin-top:12px}
 @keyframes gw-shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
 @media(prefers-reduced-motion:reduce){#gw-splash img,.navbar i,.sk{animation-duration:4s!important}.spin{animation-duration:3s!important}}
+
+.try-new{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:99px;border:1px dashed var(--cobalt,#2156d4);color:var(--cobalt,#2156d4);font-weight:700;font-size:14px;white-space:nowrap}
+.try-new:hover{background:color-mix(in srgb,var(--cobalt,#2156d4) 10%,transparent)}
+@media(max-width:1100px){.bar>.try-new{display:none}}
+.menu .try-new{margin:8px 0 2px}
