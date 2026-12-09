@@ -162,7 +162,7 @@ html{-webkit-tap-highlight-color:transparent}
   .contact .actions{max-width:none}.contact .actions .btn{justify-content:flex-start;padding:0 18px}
   .empty{padding:28px 16px}.empty .row{flex-direction:column}.empty .btn{width:100%}
   .pager{gap:12px}.pager a{padding:12px 18px;min-height:44px;display:inline-flex;align-items:center}
-  .dock{right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}.fab{width:56px;height:56px}
+  .dock{right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}.fab{width:48px;height:48px;box-shadow:0 4px 14px #2156d455}.fab .i{width:22px;height:22px}
 }
 
 /* footer on phones: logo and address on top, two tidy columns, email as one wide button */
@@ -177,10 +177,9 @@ html{-webkit-tap-highlight-color:transparent}
   .foot nav a,.foot .wrap>div:nth-child(3) a{padding:0;min-height:44px;display:flex;align-items:center;font-size:15px;color:var(--ink)}
   .foot .wrap>div:nth-child(3) a.mail-d{display:none}
   .foot .mail-m{display:flex;grid-column:1/-1;justify-content:center;align-items:center;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:12px;font-size:14px;color:var(--ink);overflow-wrap:anywhere;text-align:center}
-  .foot .wrap.legal{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:20px;padding:16px 16px 0;border-top:1px solid var(--line);text-align:center}
-  .foot .legal p{margin:0;max-width:250px;color:var(--soft);font-size:13px;line-height:1.5;text-wrap:balance}
+  .foot .wrap.legal{display:block;margin-top:20px;padding:16px 68px 0 0;border-top:1px solid var(--line)}
+  .foot .legal p{margin:0 0 4px;color:var(--soft);font-size:13px;line-height:1.5;text-wrap:balance}
   .foot .legal p+p{font-size:12.5px}
-  .foot .legal p span{display:block}
   .foot .legal a{display:inline;min-height:0;padding:0;font-size:inherit}
   body:has(.pbar) .foot{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 }
