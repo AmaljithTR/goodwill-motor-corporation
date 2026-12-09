@@ -11,7 +11,7 @@ import { site } from "~/lib/site";
 
 export const meta: Route.MetaFunction = () => [
   { title: `${site.name} | Authorised automotive parts distributor, Cochin` },
-  { name: "description", content: "Authorised distributor of Gates, NBC, SKF, GMB, Hilux, Sheller and more in Palarivattom, Cochin. Choose a brand, see its products, then enquire on WhatsApp, phone or email." },
+  { name: "description", content: "Authorised distributor of Gates, NBC, SKF, GMB, Hilux, Sheller and more in Palarivattom, Cochin." },
   {
     "script:ld+json": {
       "@context": "https://schema.org", "@type": "AutoPartsStore", name: site.name, slogan: site.tagline, telephone: site.phones[0].tel, email: site.email,
