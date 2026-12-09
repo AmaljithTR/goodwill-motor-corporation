@@ -35,3 +35,6 @@ export function setHash(to, replace) {
   try { replace ? history.replaceState(null, "", url) : history.pushState(null, "", url); mem.hash = null; return; } catch (e) {}
   mem.hash = to;
 }
+
+/* Columns that fill every row where possible (6 cards: 3 + 3, 8: 4 + 4). */
+export const colsFor = (n) => (n <= 5 ? Math.max(n, 1) : [4, 3].find((c) => n % c === 0) || 4);

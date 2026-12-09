@@ -1,10 +1,11 @@
+import { OtherBrands, Cta } from "./Home.jsx";
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import SplitText from "../rb/SplitText.jsx";
 import Magnet from "../rb/Magnet.jsx";
 import SpotlightCard from "../rb/SpotlightCard.jsx";
 import { I } from "../Icons.jsx";
-import { brandOf, linesOf, logoOf, productOf, waLink, productMsg, site, reduced } from "../lib.js";
+import { colsFor, brandOf, linesOf, logoOf, productOf, waLink, productMsg, site, reduced } from "../lib.js";
 const theme = () => (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
 function Art() {
   const g = useRef(null);
@@ -35,8 +36,9 @@ export default function ProductPage({ brand, slug }) {
           <div className="cta-row"><Magnet padding={50}><a className="btn wa" href={wa} target="_blank" rel="noopener"><I.chat />Enquire on WhatsApp</a></Magnet><a className="btn line" href={"tel:" + site.phones[0].tel}><I.phone />Call</a><a className="btn line" href={`mailto:${site.email}?subject=${encodeURIComponent("Enquiry: " + p.name)}&body=${encodeURIComponent(productMsg(p.name, b.name))}`}><I.mail />Email</a></div>
         </div>
       </div>
-      {related.length > 0 && <><h2 style={{ fontSize: 34, marginTop: 80 }}>More from {b.name}</h2><div className="lgrid">{related.map((l) => <SpotlightCard key={l.slug} className="card lcard" theme={theme()} spotlightSize={200} intensity={0.18}><span className="meta">{b.name}</span><h3><a href={`/v3/brands/${b.slug}/${l.slug}`}>{l.name}</a></h3><div className="row"><a className="mini-btn wa" href={waLink(productMsg(l.name, b.name))} target="_blank" rel="noopener"><I.chat />Enquire</a></div></SpotlightCard>)}</div></>}
+      {related.length > 0 && <><h2 style={{ fontSize: 34, marginTop: 80 }}>More from {b.name}</h2><div className="lgrid" style={{ "--cols": colsFor(related.length) }}>{related.map((l) => <SpotlightCard key={l.slug} className="card lcard" theme={theme()} spotlightSize={200} intensity={0.18}><span className="meta">{b.name}</span><h3><a href={`/v3/brands/${b.slug}/${l.slug}`}>{l.name}</a></h3><div className="row"><a className="mini-btn wa" href={waLink(productMsg(l.name, b.name))} target="_blank" rel="noopener"><I.chat />Enquire</a></div></SpotlightCard>)}</div></>}
     </div>
+    <OtherBrands current={b.slug} /><Cta />
     <div className="pbar"><a className="btn wa" href={wa} target="_blank" rel="noopener"><I.chat />Enquire</a><a className="btn line" href={"tel:" + site.phones[0].tel}><I.phone />Call</a></div></div>
   );
 }

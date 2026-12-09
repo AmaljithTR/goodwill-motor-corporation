@@ -168,6 +168,14 @@ export function Visit() {
   );
 }
 
+export function OtherBrands({ current }) {
+  const rest = brands.filter((b) => b.slug !== current);
+  return (
+    <section className="sec" style={{ paddingBottom: 0 }}><div className="wrap"><h2 style={{ fontSize: "clamp(26px,3.4vw,40px)" }}>More brands we supply</h2>
+      <div className="obrands">{rest.map((b) => <a key={b.slug} href={"/v3/brands/" + b.slug} aria-label={b.name}><img src={logoOf(b.slug)} alt="" loading="lazy" /></a>)}</div></div></section>
+  );
+}
+
 export function Cta() {
   return (
     <section className="wrap"><AnimatedContent distance={60} scale={0.97}><div className="cta"><h2>Looking for something <span className="accent">specific?</span></h2><p>Tell us the part and the vehicle and we will confirm fit, price and availability.</p>

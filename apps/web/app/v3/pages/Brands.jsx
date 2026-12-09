@@ -1,3 +1,4 @@
+import { Cta } from "./Home.jsx";
 import SplitText from "../rb/SplitText.jsx";
 import SpotlightCard from "../rb/SpotlightCard.jsx";
 import AnimatedContent from "../rb/AnimatedContent.jsx";
@@ -16,6 +17,8 @@ export default function Brands() {
             <div className="logobox"><img src={logoOf(b.slug)} alt="" loading="lazy" /></div><h3>{b.name}</h3>
             <p style={{ color: "var(--soft)", fontWeight: 600, fontSize: 14 }}>{linesOf(b.slug).length} product lines</p>
             <span className="more">Open range <I.arrow /></span></SpotlightCard></a></AnimatedContent>))}</div>
-    </div></div>
+    </div>
+      <Cta />
+    </div>
   );
 }
