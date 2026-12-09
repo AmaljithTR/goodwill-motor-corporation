@@ -3,8 +3,8 @@
 ## Recommended stack
 | Layer | Choice | Why |
 |---|---|---|
-| Framework | Astro + TypeScript | Sends almost no JavaScript; server rendering where needed |
-| Admin UI | React islands inside Astro | Rich forms only where staff need them |
+| Framework | React Router 7 (framework mode) + TypeScript | Server-rendered React; builds for Vercel (demo) and Cloudflare Workers (production). See `docs/hosting.md` |
+| Admin UI | React (same stack, second app) | Rich forms only where staff need them |
 | Styling | Tailwind CSS | Small CSS output, consistent tokens |
 | Hosting/runtime | Cloudflare Workers | Edge delivery with Indian locations; DDoS protection included |
 | Database | Cloudflare D1 (SQLite) + Drizzle | Free tier fits a catalogue; full-text search built in (FTS5) |

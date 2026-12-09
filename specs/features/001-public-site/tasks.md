@@ -1,0 +1,12 @@
+# 001 Tasks
+- [x] Spec and plan
+- [x] Workspace, catalogue package, tests
+- [x] App shell: header, footer, theme, floating contact
+- [x] Home with parts network
+- [x] Catalogue search and filters
+- [x] Product page and enquiry links
+- [x] Brands, about, contact, not found, robots, sitemap
+- [x] Vercel build
+- [x] Cloudflare build and dry-run
+- [ ] Customer review of sample content and contact details
+- [ ] Next slice: admin portal and D1 (feature 002)

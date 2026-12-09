@@ -1,0 +1,9 @@
+{
+  "name": "@goodwill/catalogue",
+  "private": true,
+  "type": "module",
+  "version": "0.0.0",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "typecheck": "tsc --noEmit" },
+  "devDependencies": { "typescript": "^5.9.3" }
+}

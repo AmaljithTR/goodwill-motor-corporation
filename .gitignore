@@ -7,3 +7,11 @@ dist/
 .env.*
 .dev.vars
 backups/
+node_modules
+build
+.react-router
+.vercel
+.wrangler
+test-results
+playwright-report
+.gwdev-repo.tgz

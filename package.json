@@ -1,0 +1,22 @@
+{
+  "name": "goodwill-motor-corporation",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "npm run dev -w apps/web",
+    "build": "npm run build -w apps/web",
+    "build:cloudflare": "npm run build:cloudflare -w apps/web",
+    "test": "vitest run",
+    "typecheck": "npm run typecheck -w apps/web && npm run typecheck -w packages/catalogue"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
+}

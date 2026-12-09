@@ -2,7 +2,7 @@
 
 Product catalogue website with enquiry by phone, WhatsApp and email, plus a separate staff admin portal for the catalogue, receipts and analytics.
 
-**Status:** Planning and design (draft v0.3, 8 Dec 2026). Two design directions (v1 and v2), final choice pending; screens listed in `specs/07-design-gaps.md` still to be added. Framework choice open. No application code until the specs and design are approved.
+**Status:** Development started (9 Dec 2026). Public site first slice is built in `apps/web` (React Router 7; sample catalogue data) and runs on Vercel (demo) and Cloudflare (production); see `docs/hosting.md` and `specs/features/001-public-site/`. Admin portal, D1 data and sign-in are the next slice.
 
 | Read | For |
 |---|---|

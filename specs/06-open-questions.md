@@ -16,6 +16,6 @@
 | 13 | Which printer: A4 or 80 mm thermal (model)? | Support both |
 | 14 | Should receipts reduce stock? | No stock tracking |
 | 15 | What may staff do that only the owner should (prices, voiding receipts)? | Owner only for both |
-| 16 | Astro or React Router with Hono? (see architecture) | Undecided |
+| 16 | Astro or React Router with Hono? (see architecture) | Decided: React Router 7 for the web apps; Hono for the admin API (feature 001 plan) |
 | 17 | Who owns the GitHub repo after handover? | To agree in the proposal |
 | 18 | Warranty, returns and terms wording? | Customer to provide |
