@@ -103,3 +103,7 @@ h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.02em;font-weight:600}p{margin
 .wtile,.tile{position:relative;overflow:hidden}
 .wtile .blogo,.tile .blogo{position:absolute;inset:12%;width:76%;height:76%;max-height:none;object-fit:contain}
 .tile.sm .blogo{inset:8%;width:84%;height:84%}
+/* header: keep the buttons on the right on phones, search inside the menu */
+.menu-search{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:0 12px;height:42px;margin:2px 2px 6px}.menu-search input{border:0;background:none;outline:0;width:100%;font:inherit;color:inherit;min-width:0}
+.menu div a[aria-current=page]{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+@media(max-width:640px){.bar>.ibtn{margin-left:auto}.menu{margin-left:0}}

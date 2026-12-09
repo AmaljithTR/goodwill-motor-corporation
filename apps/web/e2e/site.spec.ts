@@ -165,6 +165,50 @@ test("footer has address, copyright and the designer credit", async ({ page }) =
   expect(await foot.getByRole("link", { name: "AJ" }).getAttribute("href")).toMatch(/^https:\/\/wa\.me\/918075444462\?text=/);
 });
 
+test("desktop navigation highlights only the current section", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/");
+  const nav = page.locator("nav.nav");
+  await expect(nav.getByRole("link", { name: "Home" })).toHaveAttribute("aria-current", "page");
+  await expect(nav.getByRole("link", { name: "Brands" })).not.toHaveAttribute("aria-current", "page");
+  await nav.getByRole("link", { name: "Brands" }).click();
+  await expect(page).toHaveURL(/\/brands$/);
+  await expect(nav.getByRole("link", { name: "Brands" })).toHaveAttribute("aria-current", "page");
+  await expect(nav.getByRole("link", { name: "Home" })).not.toHaveAttribute("aria-current", "page");
+  await page.goto("/brands/gates/timing-belts");
+  await expect(nav.getByRole("link", { name: "Brands" })).toHaveAttribute("aria-current", "page");
+});
+
+test("mobile menu opens, closes after a tap on a link, on Escape and on an outside tap", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto("/");
+  const menu = page.locator("details.menu");
+  await page.locator(".menu summary").click();
+  await expect(menu).toHaveJSProperty("open", true);
+  await menu.getByRole("link", { name: "Products" }).click();
+  await expect(page).toHaveURL(/\/products$/);
+  await expect(menu).toHaveJSProperty("open", false);
+  await page.locator(".menu summary").click();
+  await page.keyboard.press("Escape");
+  await expect(menu).toHaveJSProperty("open", false);
+  await page.locator(".menu summary").click();
+  await page.mouse.click(30, 700);
+  await expect(menu).toHaveJSProperty("open", false);
+});
+
+test("mobile menu has search, and the header buttons sit on the right", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto("/");
+  const theme = await page.locator(".bar .ibtn").boundingBox();
+  const menuBtn = await page.locator(".menu summary").boundingBox();
+  expect(theme!.x).toBeGreaterThan(200);
+  expect(menuBtn!.x).toBeGreaterThan(theme!.x);
+  await page.locator(".menu summary").click();
+  await page.locator(".menu-search input").fill("gates");
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/products\?q=gates/);
+});
+
 for (const width of [320, 390, 768, 1024, 1440, 1920]) {
   test(`no sideways scroll at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
