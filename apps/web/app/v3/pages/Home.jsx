@@ -23,7 +23,6 @@ function Hero() {
   return (
     <section className="hero"><VantaNet />
       <div className="wrap">
-        <span className="pill"><i />Authorised distributor · Palarivattom, Cochin</span>
         <h1>
           <SplitText text="We serve" tag="span" splitType="chars" effect="rise" delay={28} duration={1.1} textAlign="left" rootMargin="0px" />
           <SplitText text="differently." tag="span" splitType="chars" effect="rise" delay={28} duration={1.2} className="accent" textAlign="left" rootMargin="0px" />

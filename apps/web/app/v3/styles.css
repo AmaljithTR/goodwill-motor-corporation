@@ -234,3 +234,14 @@ body:has(.pbar) .fab{display:none}
   .legal{margin-top:20px!important;padding:16px 0 22px!important;gap:2px!important}
   .legal a{min-height:40px}
 }
+
+/* Standard hamburger button that turns into an X when the menu is open. */
+.mtop .sm-toggle{min-width:44px!important;width:44px;height:44px;min-height:44px;padding:0!important;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:var(--glass)}
+.mtop .sm-toggle-textWrap{display:none!important}
+.mtop .sm-icon{width:20px!important;height:14px!important;position:relative;display:block;transform:none!important}
+.mtop .sm-bar{position:absolute;left:0;width:20px;height:2px;border-radius:2px;background:currentColor;transition:transform .3s ease,opacity .2s ease,top .3s ease}
+.mtop .sm-bar.b1{top:0}.mtop .sm-bar.b2{top:6px}.mtop .sm-bar.b3{top:12px}
+.mtop .staggered-menu-wrapper[data-open] .sm-bar.b1{top:6px;transform:rotate(45deg)}
+.mtop .staggered-menu-wrapper[data-open] .sm-bar.b2{opacity:0}
+.mtop .staggered-menu-wrapper[data-open] .sm-bar.b3{top:6px;transform:rotate(-45deg)}
+.mtop .mtheme{right:70px!important}

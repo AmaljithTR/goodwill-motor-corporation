@@ -239,9 +239,9 @@ export const StaggeredMenu = ({
     if (!icon) return;
     spinTweenRef.current?.kill();
     if (opening) {
-      spinTweenRef.current = gsap.to(icon, { rotate: 225, duration: 0.8, ease: 'power4.out', overwrite: 'auto' });
+      /* hamburger to X is drawn in CSS */
     } else {
-      spinTweenRef.current = gsap.to(icon, { rotate: 0, duration: 0.35, ease: 'power3.inOut', overwrite: 'auto' });
+      /* hamburger to X is drawn in CSS */
     }
   }, []);
 
@@ -400,8 +400,11 @@ export const StaggeredMenu = ({
             </span>
           </span>
           <span ref={iconRef} className="sm-icon" aria-hidden="true">
-            <span ref={plusHRef} className="sm-icon-line" />
-            <span ref={plusVRef} className="sm-icon-line sm-icon-line-v" />
+            <span ref={plusHRef} hidden />
+            <span ref={plusVRef} hidden />
+            <span className="sm-bar b1" />
+            <span className="sm-bar b2" />
+            <span className="sm-bar b3" />
           </span>
         </button>
       </header>
