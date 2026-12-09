@@ -2,7 +2,7 @@ import { Link } from "react-router";
 import { site } from "~/lib/site";
 
 // Designer credit: opens WhatsApp to the designer (number has no leading + or spaces, country code first).
-const designerWhatsapp = "91807544462";
+const designerWhatsapp = "918075444462";
 const designerLink = `https://wa.me/${designerWhatsapp}?text=${encodeURIComponent("Hi, I saw the Goodwill Motor Corporation website and would like to enquire about a website for my business.")}`;
 
 export function Footer() {
