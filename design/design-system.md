@@ -34,6 +34,8 @@ The animated hero and fonts must stay within the budgets in `specs/04-security-p
 ## Alternative direction: v2 (`prototype-v2.html`, `admin-v2.html`)
 Final choice between v1 and v2 is pending.
 - Charcoal background, Goodwill blue hero panel with dot texture and rising glow.
-- Dashed section rules, thin-bordered grids, dotted rotating wheel bearing, tabbed brand window, category selector.
-- Dark by default with a light toggle. Layout ideas were inspired by cloudflare.com; colours, text and graphics are our own.
+- Dashed section rules, thin-bordered grids, tabbed brand window, category tabs, category shortcuts and popular searches in the hero.
+- Rotating dotted parts globe linking categories, sub-categories and brands. Nodes and links are derived from the product list (from the database in the live site). Brands with no listing appear faintly.
+- Scroll-driven exploded bearing, carried over from v1.
+- Light by default with a dark toggle. Layout ideas were inspired by cloudflare.com; colours, text and graphics are our own.
 - Same features and sample data as v1.
