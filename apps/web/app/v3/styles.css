@@ -272,3 +272,16 @@ body:has(.pbar) .fab{display:none}
   .cta .cta-row>*:first-child{display:block!important;width:100%!important}
 }
 .page section.wrap+.sec{padding-top:clamp(40px,5vw,64px)!important}
+
+/* Footer: email sits under the address; the bottom line is one aligned row. */
+.fgrid a.femail{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;color:var(--ink);overflow-wrap:anywhere}.femail svg{color:var(--cobalt);flex:none}
+.legal{align-items:center!important}.legal>span{display:flex;align-items:center;line-height:1.4}
+.legal a{min-height:0!important;padding:0 4px!important}
+@media(max-width:700px){
+  .fgrid a.femail{display:flex;grid-column:auto;border:1px solid var(--line);border-radius:99px;background:var(--card);padding:0 16px;min-height:46px;margin-top:12px;font-size:14px}
+  footer{padding-bottom:6px!important}
+  .legal{margin-top:16px!important;padding:14px 0 6px!important}
+  .legal a{min-height:36px!important}
+}
+@media(min-width:701px){.legal>span:last-child{margin-right:68px}}
+@media(max-width:700px){.legal{padding-bottom:34px!important}}
