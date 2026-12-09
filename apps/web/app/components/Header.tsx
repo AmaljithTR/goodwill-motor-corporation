@@ -3,7 +3,7 @@ import { site } from "~/lib/site";
 import { Icon } from "./Icon";
 import { ThemeToggle } from "./ThemeToggle";
 
-const links = [["Brands", "/brands"], ["Products", "/products"], ["About", "/about"], ["Contact", "/contact"]] as const;
+const links = [["Home", "/"], ["Brands", "/brands"], ["Products", "/products"], ["About", "/about"], ["Contact", "/contact"]] as const;
 
 export function Header() {
   return (
@@ -12,7 +12,7 @@ export function Header() {
         <div className="bar">
           <Link to="/" className="logo" aria-label={`${site.name}, home`}><img src="/logo.png" width="180" height="50" alt={site.name} /></Link>
           <nav aria-label="Main" className="nav">
-            {links.map(([label, to]) => <NavLink key={to} to={to} prefetch="intent">{label}</NavLink>)}
+            {links.map(([label, to]) => <NavLink key={to} to={to} end={to === "/"} prefetch="intent">{label}</NavLink>)}
           </nav>
           <Form action="/products" className="mini-search" role="search">
             <Icon name="search" />
