@@ -245,3 +245,8 @@ body:has(.pbar) .fab{display:none}
 .mtop .staggered-menu-wrapper[data-open] .sm-bar.b2{opacity:0}
 .mtop .staggered-menu-wrapper[data-open] .sm-bar.b3{top:6px;transform:rotate(-45deg)}
 .mtop .mtheme{right:70px!important}
+
+/* Hero without the badge: start the content higher up. */
+.hero{align-items:start}
+.hero .wrap{padding:clamp(96px,11vh,124px) 0 70px}
+@media(max-width:900px){.hero .wrap{padding-top:84px}}
