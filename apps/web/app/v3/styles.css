@@ -146,3 +146,28 @@ body:has(.pbar) .fab{display:none}
 
 .switch{display:inline-flex;align-items:center;height:44px;padding:0 16px;border-radius:99px;border:1px dashed var(--cobalt);color:var(--cobalt);font-weight:700;font-size:14px;white-space:nowrap}.switch:hover{background:color-mix(in srgb,var(--cobalt) 10%,transparent)}
 @media(max-width:1100px){.top .switch{display:none}}
+
+/* Phone menu: its decorative layers and closed panel must never catch taps meant for the page. */
+.mtop .staggered-menu-wrapper>*{pointer-events:none}
+.mtop .staggered-menu-wrapper .sm-header{pointer-events:none}
+.mtop .staggered-menu-wrapper .sm-header button,.mtop .staggered-menu-wrapper .sm-header a{pointer-events:auto}
+.mtop .staggered-menu-wrapper[data-open] .staggered-menu-panel{pointer-events:auto}
+.mtop .staggered-menu-wrapper:not([data-open]) .staggered-menu-panel{visibility:hidden}
+
+/* Touch targets: at least 44px on phones and tablets. */
+@media(max-width:1100px){
+  .chip{min-height:44px;padding:0 16px}
+  .crumbs a,.crumbs span{display:inline-flex;align-items:center;min-height:44px}
+  .foot a{display:inline-flex;align-items:center;min-height:44px}
+  .foot .legal a{padding:0 6px;min-height:44px}
+  .mini-btn{min-height:44px}
+}
+.fgrid a{display:flex;align-items:center;min-height:44px;padding:0}
+.legal a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px}
+.lcard{position:relative}.lcard h3 a::after{content:"";position:absolute;inset:0;z-index:0}.lcard .row{position:relative;z-index:1}
+.lcard h3 a{display:block;padding:2px 0}
+.mtop .sm-toggle{min-height:44px;min-width:76px;padding:0 6px}
+@media(max-width:1100px){.crumbs a{min-width:44px;justify-content:center}.legal{padding-bottom:90px!important}}
+.mtop .staggered-menu-header{height:64px;padding:0 16px!important;align-items:center}
+.mtop .mtheme{top:10px;right:104px;width:44px;height:44px}
+.fgrid a,.fgrid p{overflow-wrap:anywhere}

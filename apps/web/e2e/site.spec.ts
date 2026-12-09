@@ -393,3 +393,51 @@ test.describe("New design preview (/v3) and the design switch", () => {
     expect(robots).toContain("Disallow: /v3");
   });
 });
+
+test.describe("New design on a phone", () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+
+  test("nothing sits invisibly over the page: every visible button and link receives the tap", async ({ page }) => {
+    for (const path of ["/v3/brands", "/v3/products", "/v3/brands/gates", "/v3/contact"]) {
+      await page.goto(path);
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible({ timeout: 15000 });
+      await page.waitForTimeout(1200);
+      const blocked = await page.evaluate(() => {
+        const bad: string[] = [];
+        for (const e of Array.from(document.querySelectorAll<HTMLElement>("main a[href], main button"))) {
+          const r0 = e.getBoundingClientRect();
+          window.scrollTo(0, scrollY + r0.top - innerHeight / 2);
+          const r = e.getBoundingClientRect();
+          if (r.width < 2 || r.top < 0 || r.bottom > innerHeight) continue;
+          const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+          if (hit && !(e === hit || e.contains(hit) || hit.contains(e))) bad.push((e.innerText || e.getAttribute("href") || "").slice(0, 24) + " <- " + hit.className);
+        }
+        return bad;
+      });
+      expect(blocked, path).toEqual([]);
+    }
+  });
+
+  test("tapping a brand, a product and the menu works", async ({ page }) => {
+    await page.goto("/v3/brands");
+    await page.getByRole("link", { name: /Gates/ }).first().tap();
+    await expect(page).toHaveURL(/\/v3\/brands\/gates$/);
+    await page.getByRole("link", { name: "Details" }).first().tap();
+    await expect(page).toHaveURL(/\/v3\/brands\/gates\/[a-z0-9-]+$/);
+    await page.locator(".sm-toggle").tap();
+    await page.locator(".sm-panel-item", { hasText: "Products" }).tap();
+    await expect(page).toHaveURL(/\/v3\/products$/);
+    await expect(page.locator(".staggered-menu-wrapper[data-open]")).toHaveCount(0);
+  });
+
+  test("no sideways scroll on the new design at phone and tablet widths", async ({ page }) => {
+    for (const w of [320, 360, 390, 768]) {
+      await page.setViewportSize({ width: w, height: 800 });
+      for (const path of ["/v3", "/v3/brands", "/v3/products", "/v3/contact"]) {
+        await page.goto(path);
+        await page.waitForTimeout(600);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${path} @${w}`).toBe(true);
+      }
+    }
+  });
+});
