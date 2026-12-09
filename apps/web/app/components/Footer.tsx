@@ -17,7 +17,7 @@ export function Footer() {
         <div><h2>Talk to us</h2>{site.phones.map((p) => <a key={p.tel} href={`tel:${p.tel}`}>{p.label}</a>)}<a className="mail-d" href={`mailto:${site.email}`}>{site.email}</a></div>
         <a className="mail-m" href={`mailto:${site.email}`}>{site.email}</a>
       </div>
-      <div className="wrap legal"><p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p><p>Designed by <a href={designerLink} target="_blank" rel="noopener">AJ</a></p></div>
+      <div className="wrap legal"><p><span>© {new Date().getFullYear()} {site.name}.</span> <span>All rights reserved.</span></p><p>Designed by <a href={designerLink} target="_blank" rel="noopener">AJ</a></p></div>
     </footer>
   );
 }
