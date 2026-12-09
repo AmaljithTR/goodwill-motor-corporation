@@ -8,7 +8,6 @@ const links = [["Products", "/catalog"], ["Brands", "/brands"], ["About", "/abou
 export function Header() {
   return (
     <>
-      <p className="preview">{site.preview}</p>
       <header className="top">
         <div className="bar">
           <Link to="/" className="logo" aria-label={`${site.name}, home`}><img src="/logo.png" width="180" height="50" alt={site.name} /></Link>

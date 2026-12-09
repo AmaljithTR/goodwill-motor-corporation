@@ -13,5 +13,4 @@ export const site = {
   whatsapp: "919645765816",
   email: "goodwillmotorcorporation@gmail.com",
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=Goodwill+Motor+Corporation+PJ+Antony+Road+Palarivattom+Cochin",
-  preview: "Design preview. Products, part numbers and artwork are samples.",
 } as const;
