@@ -16,7 +16,7 @@ export function Footer() {
         <nav aria-label="Footer"><h2>Explore</h2><Link to="/catalog">Products</Link><Link to="/brands">Brands</Link><Link to="/about">About</Link><Link to="/contact">Contact</Link></nav>
         <div><h2>Talk to us</h2>{site.phones.map((p) => <a key={p.tel} href={`tel:${p.tel}`}>{p.label}</a>)}<a href={`mailto:${site.email}`}>{site.email}</a></div>
       </div>
-      <div className="wrap legal"><p>Designed by <a href={designerLink} target="_blank" rel="noopener">AJ</a></p></div>
+      <div className="wrap legal"><p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p><p>Designed by <a href={designerLink} target="_blank" rel="noopener">AJ</a></p></div>
     </footer>
   );
 }
