@@ -250,3 +250,13 @@ body:has(.pbar) .fab{display:none}
 .hero{align-items:start}
 .hero .wrap{padding:clamp(96px,11vh,124px) 0 70px}
 @media(max-width:900px){.hero .wrap{padding-top:84px}}
+
+/* Smooth headline: a plain colour (no per-letter gradient repaint) and GPU-friendly letters. */
+.hero h1 .accent,.hero h1 .accent *{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:var(--cobalt)!important;color:var(--cobalt)!important}
+.hero h1 span{will-change:transform,opacity;backface-visibility:hidden}
+@media(max-width:700px){
+  .trust{gap:6px 16px;margin-top:16px;font-size:13px}.trust svg{width:16px;height:16px}
+  .hero .cta-row{flex-wrap:nowrap;gap:8px}
+  .hero .cta-row>*{flex:0 1 auto;min-width:0}
+  .hero .cta-row .btn{min-height:40px;padding:0 14px;font-size:13px;gap:6px;white-space:nowrap}.hero .cta-row .btn svg{width:16px;height:16px}
+}

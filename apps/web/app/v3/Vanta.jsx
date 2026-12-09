@@ -13,6 +13,9 @@ export default function VantaNet() {
     if (reduced() || !visible) return;
     let dead = false;
     (async () => {
+      // Let the headline animation finish first so the network does not make it stutter.
+      await new Promise((r) => setTimeout(r, 1800));
+      if (dead) return;
       const [THREE, mod] = await Promise.all([import("three"), import("vanta/dist/vanta.net.min")]);
       if (dead || !el.current) return;
       const NET = mod.default?.default || mod.default || mod;
