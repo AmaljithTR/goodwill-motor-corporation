@@ -1,8 +1,9 @@
 import { useEffect } from "react";
-import { Form, Link } from "react-router";
+import { Form, Link, useNavigation } from "react-router";
 import { getCatalogue } from "@goodwill/catalogue";
 import type { Route } from "./+types/products";
 import { Icon } from "~/components/Icon";
+import { ProductGridSkeleton, SearchButton, useDelayed } from "~/components/Loaders";
 import { ProductCard } from "~/components/ProductCard";
 import { generalMessage, whatsappLink } from "~/lib/enquiry";
 import { publicCache } from "~/lib/headers";
@@ -41,6 +42,8 @@ function href(base: Filters, change: Filters) {
 
 export default function Products({ loaderData }: Route.ComponentProps) {
   const { result, brands, current, heading } = loaderData;
+  const nav = useNavigation();
+  const refreshing = useDelayed(nav.state === "loading" && nav.location.pathname === "/products");
   useEffect(() => {
     const el = document.querySelector<HTMLElement>(".filters a[aria-current]");
     const row = el?.closest("ul");
@@ -55,7 +58,7 @@ export default function Products({ loaderData }: Route.ComponentProps) {
           <Icon name="search" />
           <input name="q" type="search" defaultValue={current.q} placeholder="Product or brand" aria-label="Search products" autoComplete="off" />
           {current.brand && <input type="hidden" name="brand" value={current.brand} />}
-          <button className="btn">Search</button>
+          <SearchButton />
         </Form>
       </section>
       <section className="wrap catalog">
@@ -69,8 +72,8 @@ export default function Products({ loaderData }: Route.ComponentProps) {
           </details>
         </aside>
         <div>
-          <p className="count" aria-live="polite">{result.total} {result.total === 1 ? "product" : "products"}</p>
-          {result.items.length ? (
+          <p className="count" aria-live="polite" aria-busy={refreshing}>{result.total} {result.total === 1 ? "product" : "products"}</p>
+          {refreshing ? <ProductGridSkeleton /> : result.items.length ? (
             <ul className="grid">{result.items.map((p) => <ProductCard key={p.path} p={p} />)}</ul>
           ) : (
             <div className="empty">

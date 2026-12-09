@@ -182,3 +182,22 @@ html{-webkit-tap-highlight-color:transparent}
   .foot .legal a{display:inline;min-height:0;padding:0;font-size:inherit}
   body:has(.pbar) .foot{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 }
+
+/* Loaders: C splash, D top bar, E spinner, I skeleton */
+#gw-splash{display:none}
+.gw-splash #gw-splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--paper);opacity:0;animation:gw-in .3s ease .25s forwards,gw-out 0s linear 8s forwards}
+.gw-splash.gw-ready #gw-splash{opacity:0;visibility:hidden;animation:none;transition:opacity .25s ease,visibility 0s linear .25s}
+#gw-splash img{width:min(240px,62vw);height:auto;animation:gw-breathe 1.8s ease-in-out infinite}
+[data-theme=dark] #gw-splash img{filter:invert(1) hue-rotate(180deg) brightness(1.15)}
+@keyframes gw-in{to{opacity:1}}@keyframes gw-out{to{opacity:0;visibility:hidden}}
+@keyframes gw-breathe{0%,100%{opacity:.35;transform:scale(.97)}50%{opacity:1;transform:scale(1)}}
+.navbar{position:fixed;left:0;top:0;right:0;height:3px;z-index:90;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .2s}
+.navbar[data-on=true]{opacity:1}.navbar i{display:block;height:100%;width:40%;background:var(--cobalt);border-radius:0 3px 3px 0;animation:gw-bar 1.2s ease-in-out infinite}
+@keyframes gw-bar{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+.spin{width:18px;height:18px;flex:none;animation:gw-spin 1s linear infinite}@keyframes gw-spin{to{transform:rotate(360deg)}}
+.btn[disabled]{opacity:.85;cursor:progress}
+.skel .card{pointer-events:none}.skel .card:hover{transform:none;border-color:var(--line)}
+.sk{display:block;border-radius:8px;background:linear-gradient(90deg,color-mix(in srgb,var(--ink) 7%,var(--paper)) 0,color-mix(in srgb,var(--ink) 14%,var(--paper)) 50%,color-mix(in srgb,var(--ink) 7%,var(--paper)) 100%);background-size:200% 100%;animation:gw-shimmer 1.4s ease-in-out infinite}
+.stage.sk{color:transparent}.sk-l1{height:14px;width:80%;margin-top:4px}.sk-l2{height:12px;width:50%;margin-top:6px}.sk-btn{height:40px;border-radius:99px;margin-top:12px}
+@keyframes gw-shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){#gw-splash img,.navbar i,.sk{animation-duration:4s!important}.spin{animation-duration:3s!important}}

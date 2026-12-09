@@ -5,10 +5,11 @@ import type { Route } from "./+types/root";
 import { FloatingContact } from "./components/FloatingContact";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
+import { NavProgress, Splash } from "./components/Loaders";
 import { site } from "./lib/site";
 
 // Runs before first paint so the page never flashes the wrong theme. Light is the default.
-const themeScript = `try{var t=localStorage.getItem('gw-theme');document.documentElement.dataset.theme=t==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}`;
+const themeScript = `try{var t=localStorage.getItem('gw-theme');document.documentElement.dataset.theme=t==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}try{if(!sessionStorage.getItem('gw-seen'))document.documentElement.classList.add('gw-splash')}catch(e){}`;
 
 export const links: Route.LinksFunction = () => [{ rel: "icon", href: "/logo.png", type: "image/png" }];
 
@@ -20,10 +21,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#2156d4" />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <noscript><style>{"#gw-splash{display:none!important}"}</style></noscript>
         <Meta />
         <Links />
       </head>
       <body>
+        <Splash />
+        <NavProgress />
         <a className="skip" href="#main">Skip to content</a>
         <Header />
         <main id="main">{children}</main>

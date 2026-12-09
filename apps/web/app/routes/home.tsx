@@ -3,6 +3,7 @@ import { getCatalogue } from "@goodwill/catalogue";
 import type { Route } from "./+types/home";
 import { BrandLogo } from "~/components/BrandLogo";
 import { Icon } from "~/components/Icon";
+import { SearchButton } from "~/components/Loaders";
 import { PartsNetwork } from "~/components/PartsNetwork";
 import { generalMessage, whatsappLink } from "~/lib/enquiry";
 import { publicCache } from "~/lib/headers";
@@ -36,7 +37,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
         <Form action="/products" className="hsearch" role="search">
           <Icon name="search" />
           <input name="q" type="search" placeholder="Product or brand" aria-label="Search products" autoComplete="off" />
-          <button className="btn">Search</button>
+          <SearchButton />
         </Form>
       </section>
 

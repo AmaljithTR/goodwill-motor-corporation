@@ -320,3 +320,43 @@ test("pages work without JavaScript", async ({ browser }) => {
   await expect(page.getByRole("link", { name: /Enquire on WhatsApp/ })).toBeVisible();
   await ctx.close();
 });
+
+test.describe("loaders", () => {
+  test("first-load splash is gone once the page is ready, and only shows once per visit", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("html.gw-ready")).toHaveCount(1);
+    await expect(page.locator("#gw-splash")).toBeHidden();
+    await page.goto("/brands");
+    await expect(page.locator("html.gw-splash")).toHaveCount(0);
+  });
+
+  test("slow navigation shows the top bar; fast ones do not", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("html.gw-ready")).toHaveCount(1);
+    await page.route("**/brands.data*", async (r) => { await new Promise((x) => setTimeout(x, 900)); await r.continue(); });
+    await page.locator(".top").getByRole("link", { name: "Brands" }).first().click();
+    await expect(page.locator(".navbar[data-on=true]")).toHaveCount(1);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(page.locator(".navbar[data-on=false]")).toHaveCount(1);
+  });
+
+  test("filtering products shows card skeletons while loading, then the results", async ({ page }) => {
+    await page.goto("/products");
+    await expect(page.locator("html.gw-ready")).toHaveCount(1);
+    await page.route("**/products.data*", async (r) => { await new Promise((x) => setTimeout(x, 900)); await r.continue(); });
+    await page.locator(".filters a", { hasText: "Gates" }).first().click();
+    await expect(page.locator(".grid.skel .card").first()).toBeVisible();
+    await expect(page.locator(".grid.skel")).toHaveCount(0);
+    await expect(page.locator(".grid .card").first()).toBeVisible();
+  });
+
+  test("search button shows a spinner while searching", async ({ page }) => {
+    await page.goto("/products");
+    await expect(page.locator("html.gw-ready")).toHaveCount(1);
+    await page.route("**/products.data*", async (r) => { await new Promise((x) => setTimeout(x, 900)); await r.continue(); });
+    await page.locator("form.hsearch.light input[name=q]").fill("belt");
+    await page.locator("form.hsearch.light button").click();
+    await expect(page.locator("form.hsearch.light button .spin")).toBeVisible();
+    await expect(page.locator("form.hsearch.light button .spin")).toHaveCount(0);
+  });
+});
