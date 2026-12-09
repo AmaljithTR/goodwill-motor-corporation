@@ -2,14 +2,13 @@ import { Link } from "react-router";
 import type { ProductView } from "@goodwill/catalogue";
 import { PartArt, seedOf } from "./PartArt";
 
-export function ProductCard({ p }: { p: ProductView }) {
+export function ProductCard({ p, showBrand = true }: { p: ProductView; showBrand?: boolean }) {
   return (
     <li className="card">
-      <Link to={`/product/${p.slug}`} className="card-link">
-        <div className="stage"><PartArt seed={seedOf(p.slug)} /></div>
+      <Link to={p.path} className="card-link">
+        <div className="stage"><PartArt seed={seedOf(p.slug + p.brandSlug)} /></div>
         <h3>{p.name}</h3>
-        <p className="meta">{p.brandName}</p>
-        <p className="part">{p.partNumber}</p>
+        {showBrand && <p className="meta">{p.brandName}</p>}
         <span className="btn line">View and enquire</span>
       </Link>
     </li>

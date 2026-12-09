@@ -5,7 +5,7 @@ Durations are rough estimates for one developer and depend on how soon catalogue
 |---|---|---|
 | 0. Plan and design | These specs, prototype, customer sign-off, proposal doc | 1 week |
 | 1. Foundation | Repo, CI, environments, schema, technical spike | 3-4 days |
-| 2. Admin catalogue | Login, product, category and brand CRUD, photos, import/export | 1.5 weeks |
+| 2. Admin catalogue | Login, product and brand CRUD, photos, import/export | 1.5 weeks |
 | 3. Public site | Catalogue, search, product, enquiry list, content pages | 1.5 weeks |
 | 4. Receipts and analytics | Billing, printing, dashboard | 1.5 weeks |
 | 5. Hardening | SEO, accessibility, performance, security, backups | 4-5 days |

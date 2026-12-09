@@ -4,116 +4,147 @@ const watch = (page: Page) => {
   const problems: string[] = [];
   page.on("pageerror", (e) => problems.push(`pageerror: ${e.message}`));
   page.on("console", (m) => m.type() === "error" && problems.push(`console: ${m.text()}`));
+  page.on("response", (r) => r.status() >= 400 && problems.push(`http ${r.status()}: ${r.url()}`));
   return problems;
 };
 
-test("home page loads without errors and search works", async ({ page }) => {
+test("home shows every brand logo, and each loads", async ({ page }) => {
   const problems = watch(page);
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Every part you need");
-  await page.locator(".hsearch").getByRole("searchbox").fill("sample1001");
-  await page.locator(".hsearch").getByRole("button", { name: "Search" }).click();
-  await expect(page).toHaveURL(/\/catalog\?q=sample1001/);
-  await expect(page.getByRole("heading", { level: 3 }).first()).toContainText("Timing belt");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("18 trusted brands");
+  const logos = page.locator(".wall img.blogo");
+  await expect(logos).toHaveCount(18);
+  const broken = await logos.evaluateAll(async (imgs) => {
+    await Promise.all((imgs as HTMLImageElement[]).map((i) => i.decode().catch(() => {})));
+    return (imgs as HTMLImageElement[]).filter((i) => !i.naturalWidth).map((i) => i.alt);
+  });
+  expect(broken).toEqual([]);
   expect(problems).toEqual([]);
 });
 
-test("part numbers match with or without dashes and spaces", async ({ page }) => {
-  for (const q of ["SAMPLE-1001", "sample 1001", "sample1001"]) {
-    await page.goto(`/catalog?q=${encodeURIComponent(q)}`);
-    await expect(page.locator(".grid .card").first()).toContainText("SAMPLE-1001");
+test("there are no categories anywhere in the site", async ({ page }) => {
+  for (const path of ["/", "/brands", "/products", "/brands/gates"]) {
+    await page.goto(path);
+    expect(await page.locator("body").innerText(), path).not.toMatch(/categor/i);
   }
+  expect((await page.request.get("/catalog")).status()).toBe(404);
 });
 
-test("filters narrow results and keep a shareable address", async ({ page }) => {
-  await page.goto("/catalog");
+test("a brand tile opens its page with its products", async ({ page }) => {
+  await page.goto("/");
+  await page.locator(".wall").getByRole("link", { name: /^Gates/ }).click();
+  await expect(page).toHaveURL(/\/brands\/gates$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Gates");
+  await expect(page.locator(".grid .card")).toHaveCount(6);
+  await expect(page.locator(".grid .card").first()).toContainText("Micro V belts");
+});
+
+test("brands page lists all 18 brands with counts", async ({ page }) => {
+  await page.goto("/brands");
+  await expect(page.locator(".bcard")).toHaveCount(18);
+  await expect(page.getByRole("link", { name: "NBC, 3 products" })).toBeVisible();
+});
+
+test("search finds products by name, brand and alias", async ({ page }) => {
+  await page.goto("/");
+  await page.locator(".hsearch").getByRole("searchbox").fill("timing belts");
+  await page.locator(".hsearch").getByRole("button", { name: "Search" }).click();
+  await expect(page).toHaveURL(/\/products\?q=timing\+belts/);
+  await expect(page.locator(".grid .card").first()).toContainText("Timing belts");
+  await page.goto("/products?q=aepl");
+  await expect(page.locator(".grid .card").first()).toContainText("Acey");
+  await page.goto("/products?q=hi-q");
+  await expect(page.locator(".grid .card")).toHaveCount(2);
+});
+
+test("the products page filters by brand and shows an empty state", async ({ page }) => {
+  await page.goto("/products");
   const all = await page.locator(".grid .card").count();
-  await page.locator(".filters").getByRole("link", { name: "Cooling" }).click();
-  await expect(page).toHaveURL(/category=cooling/);
-  const cooling = await page.locator(".grid .card").count();
-  expect(cooling).toBeGreaterThan(0);
-  expect(cooling).toBeLessThan(all);
-  await page.locator(".filters").getByRole("link", { name: "Hoses" }).click();
-  await expect(page).toHaveURL(/sub=hoses/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Hoses");
-});
-
-test("an empty search offers WhatsApp, and an unlisted category says coming soon", async ({ page }) => {
-  await page.goto("/catalog?q=zzzzqqq");
+  await page.locator(".filters").getByRole("link", { name: "SKF" }).click();
+  await expect(page).toHaveURL(/brand=skf/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("SKF products");
+  expect(await page.locator(".grid .card").count()).toBeLessThan(all);
+  await page.goto("/products?q=zzzzqqq");
   await expect(page.getByText("No matching products")).toBeVisible();
   await expect(page.getByRole("link", { name: "Ask on WhatsApp" })).toHaveAttribute("href", /wa\.me\/919645765816/);
-  await page.goto("/catalog?category=engine");
-  await expect(page.getByText("Online listing coming soon")).toBeVisible();
 });
 
-test("product page has working enquiry links with the part number", async ({ page }) => {
+test("product page has enquiry links naming the product and brand", async ({ page }) => {
   const problems = watch(page);
-  await page.goto("/product/timing-belt-kit-sample-1001");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Timing belt kit");
-  const wa = await page.getByRole("link", { name: /Enquire on WhatsApp/ }).getAttribute("href");
-  expect(decodeURIComponent(wa!)).toContain("SAMPLE-1001");
-  await expect(page.getByRole("link", { name: /Call/ })).toHaveAttribute("href", /^tel:\+91/);
+  await page.goto("/brands/gates/timing-belts");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Timing belts");
+  const wa = decodeURIComponent((await page.getByRole("link", { name: /Enquire on WhatsApp/ }).getAttribute("href"))!);
+  expect(wa).toContain("Timing belts");
+  expect(wa).toContain("Gates");
+  await expect(page.getByRole("link", { name: /^Call/ })).toHaveAttribute("href", /^tel:\+91/);
   expect(await page.getByRole("link", { name: "Email us" }).getAttribute("href")).toMatch(/^mailto:goodwillmotorcorporation@gmail\.com\?subject=/);
-  const ld = await page.locator('script[type="application/ld+json"]').first().textContent();
-  expect(JSON.parse(ld!).sku).toBe("SAMPLE-1001");
+  const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').first().textContent())!);
+  expect(ld.brand.name).toBe("Gates");
+  await expect(page.locator(".related .card")).toHaveCount(4);
   expect(problems).toEqual([]);
 });
 
-test("the parts network lists every category and brand and traces connections", async ({ page }) => {
+test("the same product line under two brands stays separate", async ({ page }) => {
+  await page.goto("/brands/gmb/water-pumps");
+  await expect(page.locator(".pbrand")).toContainText("GMB");
+  await page.goto("/brands/gates/water-pumps");
+  await expect(page.locator(".pbrand")).toContainText("Gates");
+  expect((await page.request.get("/brands/nbc/water-pumps")).status()).toBe(404);
+});
+
+test("the network shows brands, fans out products, and links on", async ({ page }) => {
   const problems = watch(page);
   await page.goto("/");
   const net = page.locator(".web");
   await net.scrollIntoViewIfNeeded();
-  await expect(net.locator("button.k2")).toHaveCount(12);
-  await expect(net.locator("button.k1")).toHaveCount(11);
-  await net.locator("button.k2", { hasText: "Bearings" }).dispatchEvent("click");
-  await expect(page.locator(".webinfo")).toContainText("Bearings");
-  await expect(page.locator(".webinfo").getByRole("link", { name: /See products/ })).toHaveAttribute("href", "/catalog?category=bearings");
-  await expect(net.locator("button.k0:visible").first()).toBeVisible();
+  await expect(net.locator("button.k2")).toHaveCount(18);
+  await net.locator("button.k2", { hasText: "SKF" }).dispatchEvent("click");
+  await expect(page.locator(".webinfo")).toContainText("All kinds of bearings");
+  await expect(page.locator(".webinfo").getByRole("link", { name: /See all products/ })).toHaveAttribute("href", "/brands/skf");
+  await net.locator('[data-node="p:skf/grease"]').dispatchEvent("click");
+  await expect(page.locator(".webinfo").getByRole("link", { name: /View and enquire/ })).toHaveAttribute("href", "/brands/skf/grease");
   await page.keyboard.press("Escape");
-  await net.locator("button.k1", { hasText: "Toyo" }).dispatchEvent("click");
-  await expect(page.locator(".webinfo").getByRole("link", { name: /WhatsApp/ })).toBeVisible();
   expect(problems).toEqual([]);
 });
 
 test("the network can be used with the keyboard", async ({ page }) => {
   await page.goto("/");
-  const btn = page.locator(".web button.k2", { hasText: "Cooling" });
+  const btn = page.locator(".web button.k2", { hasText: "Gates" });
   await btn.scrollIntoViewIfNeeded();
   await btn.focus();
   await page.keyboard.press("Enter");
   await expect(btn).toHaveAttribute("aria-pressed", "true");
 });
 
-test("brands, about, contact, robots and sitemap respond", async ({ page, request }) => {
-  for (const [path, text] of [["/brands", "Brands"], ["/about", "We serve differently"], ["/contact", "Talk to us"]] as const) {
-    await page.goto(path);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(text);
-  }
-  await page.goto("/brands");
-  await expect(page.getByText("Online listing coming soon").first()).toBeVisible();
-  const robots = await request.get("/robots.txt");
-  expect(await robots.text()).toContain("Sitemap:");
-  const map = await request.get("/sitemap.xml");
-  const xml = await map.text();
-  expect(xml).toContain("/product/timing-belt-kit-sample-1001");
-  expect(xml).not.toMatch(/<loc>[^<]*&(?!amp;)/);
+test("about, contact, robots and sitemap respond with the right content", async ({ page, request }) => {
+  await page.goto("/about");
+  await expect(page.getByRole("heading", { name: "Our vision" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Our mission" })).toBeVisible();
+  await page.goto("/contact");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Talk to us");
+  await expect(page.locator("body")).toContainText("+91 94006 66765");
+  expect(await (await request.get("/robots.txt")).text()).toContain("Sitemap:");
+  const xml = await (await request.get("/sitemap.xml")).text();
+  expect(xml).toContain("/brands/gates/timing-belts");
+  expect(xml).toContain("/brands/gates<");
+  expect(xml).not.toContain("/catalog");
 });
 
-test("unknown pages return 404 with a way forward", async ({ page, request }) => {
+test("unknown pages and brands return 404 with a way forward", async ({ page, request }) => {
   expect((await request.get("/no-such-page")).status()).toBe(404);
-  expect((await request.get("/product/nope")).status()).toBe(404);
-  await page.goto("/product/nope");
+  expect((await request.get("/brands/nope")).status()).toBe(404);
+  await page.goto("/brands/nope");
   await expect(page.getByText("We could not find that page")).toBeVisible();
 });
 
-test("light by default; the theme toggle sticks", async ({ page }) => {
+test("light by default; the theme toggle sticks and logos stay on white tiles", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await page.getByRole("button", { name: "Use dark theme" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  expect(await page.locator(".wtile").first().evaluate((e) => getComputedStyle(e).backgroundColor)).toBe("rgb(255, 255, 255)");
 });
 
 test("floating contact opens WhatsApp, call and email, and closes on Escape", async ({ page }) => {
@@ -126,10 +157,18 @@ test("floating contact opens WhatsApp, call and email, and closes on Escape", as
   await expect(opts).toHaveCount(0);
 });
 
+test("footer has address, copyright and the designer credit", async ({ page }) => {
+  await page.goto("/");
+  const foot = page.locator("footer");
+  await expect(foot).toContainText("40/3288, PJ Antony Road, Palarivattom, Cochin 682025");
+  await expect(foot).toContainText(`© ${new Date().getFullYear()} Goodwill Motor Corporation`);
+  expect(await foot.getByRole("link", { name: "AJ" }).getAttribute("href")).toMatch(/^https:\/\/wa\.me\/918075444462\?text=/);
+});
+
 for (const width of [320, 390, 768, 1024, 1440, 1920]) {
   test(`no sideways scroll at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    for (const path of ["/", "/catalog", "/product/timing-belt-kit-sample-1001", "/brands", "/contact"]) {
+    for (const path of ["/", "/brands", "/brands/gates", "/brands/gates/timing-belts", "/products", "/about", "/contact"]) {
       await page.goto(path);
       const extra = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       expect(extra, `${path} at ${width}px`).toBeLessThanOrEqual(0);
@@ -140,9 +179,9 @@ for (const width of [320, 390, 768, 1024, 1440, 1920]) {
 test("pages work without JavaScript", async ({ browser }) => {
   const ctx = await browser.newContext({ javaScriptEnabled: false });
   const page = await ctx.newPage();
-  await page.goto("/catalog?category=cooling");
+  await page.goto("/brands/gates");
   await expect(page.locator(".grid .card").first()).toBeVisible();
-  await page.goto("/product/timing-belt-kit-sample-1001");
+  await page.goto("/brands/gates/timing-belts");
   await expect(page.getByRole("link", { name: /Enquire on WhatsApp/ })).toBeVisible();
   await ctx.close();
 });

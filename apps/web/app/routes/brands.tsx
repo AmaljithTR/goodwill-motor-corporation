@@ -1,28 +1,31 @@
 import { Link } from "react-router";
 import { getCatalogue } from "@goodwill/catalogue";
 import type { Route } from "./+types/brands";
-import { generalMessage, whatsappLink } from "~/lib/enquiry";
+import { BrandLogo } from "~/components/BrandLogo";
 import { publicCache } from "~/lib/headers";
 import { site } from "~/lib/site";
 
 export const meta: Route.MetaFunction = () => [
   { title: `Brands | ${site.name}` },
-  { name: "description", content: "Automotive parts brands available at Goodwill Motor Corporation, Cochin." },
+  { name: "description", content: "Authorised distributor of Gates, NBC, SKF, GMB, Hilux, Sheller and more. See every brand and the products we supply, Cochin." },
 ];
 export const headers: Route.HeadersFunction = () => publicCache();
 export async function loader() { return { brands: await getCatalogue().brands() }; }
 
 export default function Brands({ loaderData }: Route.ComponentProps) {
+  const { brands } = loaderData;
   return (
     <>
-      <section className="wrap page-head"><h1>Brands</h1><p>Authorised distributor in Cochin. Ask us about any brand, listed here or not.</p></section>
+      <section className="wrap page-head"><h1>Our brands</h1><p>We are an authorised distributor for {brands.length} brands. Choose one to see the products we supply.</p></section>
       <section className="wrap">
         <ul className="brand-grid">
-          {loaderData.brands.map((b) => (
+          {brands.map((b) => (
             <li key={b.slug}>
-              <h2>{b.name}</h2>
-              {b.listed ? <Link className="btn line" to={`/catalog?brand=${b.slug}`}>See {b.listed} {b.listed === 1 ? "product" : "products"}</Link>
-                : <><p>Online listing coming soon.</p><a className="btn wa" target="_blank" rel="noopener" href={whatsappLink(generalMessage(`${b.name} parts`))}>Ask on WhatsApp</a></>}
+              <Link to={`/brands/${b.slug}`} className="bcard" aria-label={`${b.name}, ${b.count} products`}>
+                <span className="tile"><BrandLogo brand={b} /></span>
+                <span className="bname">{b.name}</span>
+                <span className="bcount">{b.count} {b.count === 1 ? "product" : "products"}</span>
+              </Link>
             </li>
           ))}
         </ul>

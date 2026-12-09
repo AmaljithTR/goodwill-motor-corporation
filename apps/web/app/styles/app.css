@@ -78,3 +78,28 @@ h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.02em;font-weight:600}p{margin
 @media(max-width:900px){.nav{display:none}.menu{display:block}.mini-search{width:auto;margin-left:auto}.mini-search input{width:110px}.bar{gap:8px}.catalog{grid-template-columns:minmax(0,1fr)}.filters{position:static}.pdp,.contact{grid-template-columns:minmax(0,1fr);gap:28px}.btn{overflow-wrap:anywhere}.foot .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.foot a{overflow-wrap:anywhere}.foot .wrap>div:first-child{grid-column:1/-1}}
 @media(max-width:640px){.foot .wrap{grid-template-columns:minmax(0,1fr)}.hero{padding:44px 14px 44px;border-radius:18px}.quick{gap:8px}.quick a{font-size:12px;padding:12px 4px}.quick .i{width:24px;height:24px}.trio{grid-template-columns:1fr}.trio>*{border-right:0;border-bottom:1px solid var(--line)}.trio>*:last-child{border-bottom:0}.section{margin-top:48px}.web{height:520px;-webkit-mask-image:radial-gradient(ellipse closest-side at 50% 50%,#000 60%,rgba(0,0,0,.55) 82%,transparent 100%);mask-image:radial-gradient(ellipse closest-side at 50% 50%,#000 60%,rgba(0,0,0,.55) 82%,transparent 100%)}.pn.k2{font-size:12px}.pn.k1{font-size:11px}.pn.k0{font-size:10.5px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mini-search{display:none}.menu{margin-left:auto}.logo img{height:42px}.actions{max-width:none}.cta{padding:40px 16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* brands first: logo wall, brand cards, brand and product pages */
+.blogo{display:block;max-width:100%;height:auto;object-fit:contain}
+.tile{display:grid;place-items:center;background:#fff;border:1px solid #e6e2d8;border-radius:12px;padding:10px 14px;aspect-ratio:3/2}.tile .blogo{max-height:100%;width:auto}
+.tile.big{width:200px;flex:none}.tile.sm{width:72px;padding:4px 8px;border-radius:8px;display:inline-grid;vertical-align:middle;margin-right:12px}
+.wallwrap{margin-top:-34px;position:relative;z-index:2}
+.wall{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.wtile{display:grid;place-items:center;aspect-ratio:3/2;background:#fff;border:1px solid #e6e2d8;border-radius:16px;padding:12px 16px;box-shadow:0 6px 18px #0b2a7822;transition:transform .2s,box-shadow .2s}.wtile:hover{transform:translateY(-3px);box-shadow:0 12px 26px #0b2a7833}.wtile .blogo{max-height:100%;width:auto}
+.bcard{display:flex;flex-direction:column;gap:6px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);height:100%;transition:border-color .2s,transform .2s}.bcard:hover{border-color:#2156d4;transform:translateY(-2px)}
+.bcard .tile{width:100%;margin-bottom:6px}.bname{font-weight:600;font-size:17px}.bcount{color:var(--soft);font-size:14px}
+.brand-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;padding-bottom:72px}.brand-grid li{padding:0;border:0;background:none;display:block}
+.bhead{display:flex;gap:28px;align-items:center;flex-wrap:wrap}.bhead h1{margin-bottom:8px}.bhead .meta{margin:0 0 14px;font-size:16px}
+.brandlist{padding-bottom:72px}
+.pbrand a{display:inline-flex;align-items:center;font-weight:600}.pbrand a:hover{color:#2156d4}
+.more{text-align:center;margin:28px 0 0}
+.prose{max-width:760px;padding-bottom:12px}.prose p{font-size:17px;color:var(--soft)}.prose .lead{font-size:clamp(20px,2.4vw,26px);color:var(--ink);line-height:1.35;letter-spacing:-.01em}
+.vm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;padding:28px 0 72px}.vm>div{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px}.vm h2{font-size:26px;margin-bottom:12px}.vm p{color:var(--soft)}.vm ul{display:grid;gap:10px;margin-top:8px}.vm li{position:relative;padding-left:20px;color:var(--soft)}.vm li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:8px;border-radius:50%;background:#2156d4}
+.hero{padding-bottom:84px}.hero h1{max-width:18ch}
+@media(max-width:900px){.wall{grid-template-columns:repeat(4,minmax(0,1fr))}.vm{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.wall{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.wtile{padding:8px 10px;border-radius:12px}.tile.big{width:150px}.bhead{gap:16px}.wallwrap{margin-top:-28px}}
+@media(max-width:360px){.wall{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* logos fill their tile without ever stretching it */
+.wtile,.tile{position:relative;overflow:hidden}
+.wtile .blogo,.tile .blogo{position:absolute;inset:12%;width:76%;height:76%;max-height:none;object-fit:contain}
+.tile.sm .blogo{inset:8%;width:84%;height:84%}

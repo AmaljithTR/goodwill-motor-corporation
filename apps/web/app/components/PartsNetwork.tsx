@@ -1,10 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router";
 import type { Graph } from "@goodwill/catalogue";
-import { generalMessage, whatsappLink } from "~/lib/enquiry";
 import { Icon } from "./Icon";
 
-type Kind = 0 | 1 | 2; // 0 sub-category or filler, 1 brand, 2 category
+type Kind = 0 | 2; // 0 product or filler, 2 brand
 type Node = {
   id: string; kind: Kind; name: string; slug: string; u: number; v: number; z: number; ph: number; sp: number; x: number; y: number;
   filler?: boolean; cat?: string; off?: [number, number]; faint?: boolean; cats?: string[]; listed?: number; jx?: number; jy?: number; dx?: number; dy?: number; index?: number;
@@ -19,13 +18,10 @@ function build(graph: Graph): Node[] {
   const r = rng(11);
   const nodes: Node[] = [];
   const base = (): Pick<Node, "u" | "v" | "ph" | "sp" | "x" | "y"> => ({ u: r() * 1.2 - 0.1, v: r() * 1.2 - 0.1, ph: r() * 6.3, sp: 0.15 + r() * 0.25, x: 0, y: 0 });
-  graph.categories.forEach((c, i) => {
-    nodes.push({ ...base(), id: `c:${c.slug}`, kind: 2, name: c.name, slug: c.slug, z: 0.9, jx: (r() - 0.5) * 0.05, jy: (r() - 0.5) * 0.06, index: i, listed: c.listed });
-    c.subs.forEach((s) => nodes.push({ ...base(), id: `s:${s.slug}`, kind: 0, name: s.name, slug: s.slug, z: 0.45 + r() * 0.4, cat: `c:${c.slug}`, off: [(r() - 0.5) * 0.22, (r() - 0.5) * 0.3], listed: s.listed }));
+  graph.brands.forEach((b, i) => {
+    nodes.push({ ...base(), id: `b:${b.slug}`, kind: 2, name: b.name, slug: b.slug, z: 0.9, jx: (r() - 0.5) * 0.05, jy: (r() - 0.5) * 0.06, index: i, listed: b.count });
+    b.products.forEach((x) => nodes.push({ ...base(), id: `p:${b.slug}/${x.slug}`, kind: 0, name: x.name, slug: x.slug, z: 0.45 + r() * 0.4, cat: `b:${b.slug}`, off: [(r() - 0.5) * 0.22, (r() - 0.5) * 0.3], listed: 1 }));
   });
-  graph.brands.forEach((b, i) =>
-    nodes.push({ ...base(), id: `b:${b.slug}`, kind: 1, name: b.name, slug: b.slug, z: 0.7, cats: b.categorySlugs.map((s) => `c:${s}`), faint: b.listed === 0, listed: b.listed, dx: ((i % 3) - 1) * 0.05, dy: i % 2 ? 0.09 : -0.09 }),
-  );
   for (let i = 0; i < 96; i++) nodes.push({ ...base(), id: `f:${i}`, kind: 0, name: "", slug: "", z: 0.15 + r() * 0.5, filler: true });
   return nodes;
 }
@@ -51,10 +47,8 @@ export function PartsNetwork({ graph }: { graph: Graph }) {
     if (!ctx) return;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const byId = new Map(nodes.map((n) => [n.id, n]));
-    const cats = nodes.filter((n) => n.kind === 2), brands = nodes.filter((n) => n.kind === 1), subs = nodes.filter((n) => n.kind === 0 && !n.filler);
-    const links: [Node, Node, boolean][] = [];
-    brands.forEach((b) => b.cats!.forEach((c) => byId.get(c) && links.push([b, byId.get(c)!, false])));
-    subs.forEach((s) => links.push([byId.get(s.cat!)!, s, true]));
+    const cats = nodes.filter((n) => n.kind === 2), subs = nodes.filter((n) => n.kind === 0 && !n.filler);
+    const links: [Node, Node, boolean][] = subs.map((s) => [byId.get(s.cat!)!, s, true]);
     let visible = false, raf = 0, last = 0, px = 0, py = 0, tx = 0, ty = 0;
 
     const litSet = (): Set<string> => {
@@ -67,8 +61,7 @@ export function PartsNetwork({ graph }: { graph: Graph }) {
       if (cat) {
         s.add(cat.id);
         subs.filter((x) => x.cat === cat.id).forEach((x) => s.add(x.id));
-        brands.filter((b) => b.cats!.includes(cat.id)).forEach((b) => s.add(b.id));
-      } else if (n.cats) n.cats.forEach((c) => s.add(c));
+      }
       return s;
     };
 
@@ -88,11 +81,6 @@ export function PartsNetwork({ graph }: { graph: Graph }) {
         c.v = (narrow ? 0.24 : 0.31) + (rows > 1 ? Math.floor(i / cols) / (rows - 1) : 0.5) * (narrow ? 0.52 : 0.38) + c.jy!;
       });
       subs.forEach((s) => { const c = byId.get(s.cat!)!; s.u = c.u + s.off![0] * (narrow ? 0.7 : 1); s.v = c.v + s.off![1] * (narrow ? 0.8 : 1); });
-      brands.forEach((b) => {
-        const cs = b.cats!.map((id) => byId.get(id)!).filter(Boolean);
-        const m = cs.length ? cs.reduce((a, c) => [a[0] + c.u / cs.length, a[1] + c.v / cs.length], [0, 0]) : [0.5, 0.5];
-        b.u = m[0] + b.dx!; b.v = m[1] + b.dy!;
-      });
       const t2 = reduce ? 0 : t / 1000;
       nodes.forEach((o) => {
         o.x = o.u * w + Math.sin(t2 * o.sp + o.ph) * 14 * (1.2 - o.z) - px * o.z * 18;
@@ -129,7 +117,7 @@ export function PartsNetwork({ graph }: { graph: Graph }) {
       });
       [...shown].sort((p, q) => p.z - q.z).forEach((o) => {
         const isLit = lit.has(o.id), dim = has && !isLit ? (o.kind ? 0.16 : 0.3) : 1;
-        const r = o.kind === 2 ? 5.5 : o.kind === 1 ? 3.8 : 1.8 + o.z * 1.8;
+        const r = o.kind === 2 ? 5.5 : 1.8 + o.z * 1.8;
         if (o.z < 0.5 && o.filler) {
           const R = 7 + (1 - o.z) * 15, g = x.createRadialGradient(o.x, o.y, 0, o.x, o.y, R);
           g.addColorStop(0, `rgba(${glow},.34)`); g.addColorStop(1, `rgba(${glow},0)`);
@@ -138,19 +126,18 @@ export function PartsNetwork({ graph }: { graph: Graph }) {
           const g = x.createRadialGradient(o.x, o.y, 0, o.x, o.y, r * 3.4);
           g.addColorStop(0, `rgba(${glow},.3)`); g.addColorStop(1, `rgba(${glow},0)`);
           x.globalAlpha = dim; x.fillStyle = g; x.beginPath(); x.arc(o.x, o.y, r * 3.4, 0, 7); x.fill();
-          x.fillStyle = o.kind === 1 ? "transparent" : node; x.beginPath(); x.arc(o.x, o.y, r, 0, 7); x.fill();
-          if (o.kind === 1) { x.strokeStyle = node; x.lineWidth = 1.4; x.beginPath(); x.arc(o.x, o.y, r, 0, 7); x.stroke(); }
+          x.fillStyle = node; x.beginPath(); x.arc(o.x, o.y, r, 0, 7); x.fill();
           if (isLit && sel.current) { x.strokeStyle = hot; x.lineWidth = 1.5; x.globalAlpha = 0.8; x.beginPath(); x.arc(o.x, o.y, r + 6 + Math.sin(t2 * 3) * 1.5, 0, 7); x.stroke(); }
         }
         const b = labels.current.get(o.id);
         if (!b) return;
-        const named = o.kind === 2 || (o.kind === 1 && (!narrow || isLit)) || (o.kind === 0 && isLit);
+        const named = o.kind === 2 || (o.kind === 0 && isLit);
         b.style.visibility = named ? "visible" : "hidden";
         if (named) {
           const bw = b.offsetWidth, bh = b.offsetHeight;
-          const dy = o.kind === 2 ? 8 : o.kind === 0 ? 5 : -bh / 2;
+          const dy = o.kind === 2 ? 8 : 5;
           const depth = Math.max(0.2, Math.min(1, 0.75 + (o.z - 0.5)));
-          b.style.transform = `translate(${Math.max(2, Math.min(w - bw - 2, o.x - bw / 2))}px,${Math.max(2, Math.min(h - bh - 2, o.y + r * (o.kind === 1 ? 0 : 1) + dy))}px)`;
+          b.style.transform = `translate(${Math.max(2, Math.min(w - bw - 2, o.x - bw / 2))}px,${Math.max(2, Math.min(h - bh - 2, o.y + r + dy))}px)`;
           b.style.opacity = String(isLit ? 1 : dim * depth);
         }
       });
@@ -176,31 +163,27 @@ export function PartsNetwork({ graph }: { graph: Graph }) {
   const info = useMemo(() => {
     const n = nodes.find((x) => x.id === selected);
     if (!n) return null;
-    const byId = new Map(nodes.map((x) => [x.id, x]));
-    const cat = n.kind === 2 ? n : n.cat ? byId.get(n.cat) : undefined;
-    const related = n.kind === 1 ? n.cats!.map((c) => byId.get(c)?.name).filter(Boolean) : cat ? nodes.filter((b) => b.kind === 1 && b.cats!.includes(cat.id)).map((b) => b.name) : [];
-    const label = n.kind === 1 ? "covers" : n.kind === 2 ? "brands" : `in ${cat?.name}, brands`;
-    const listed = (n.listed ?? 0) > 0;
-    const to = n.kind === 1 ? `/catalog?brand=${n.slug}` : n.kind === 2 ? `/catalog?category=${n.slug}` : `/catalog?category=${cat?.slug}&sub=${n.slug}`;
-    return { n, label, related, listed, to };
+    const brand = n.kind === 2 ? n : nodes.find((x) => x.id === n.cat)!;
+    const lines = nodes.filter((x) => x.cat === brand.id).map((x) => x.name);
+    const to = n.kind === 2 ? `/brands/${n.slug}` : `/brands/${brand.slug}/${n.slug}`;
+    return { n, brand, lines, to };
   }, [nodes, selected]);
 
   return (
     <div className="net">
-      <div className="web" ref={box} role="group" aria-label="How our brands and categories connect. Tap a name to trace its connections." onClick={(e) => { if (e.target === e.currentTarget || e.target === canvas.current) setSelected(null); }} onKeyDown={(e) => e.key === "Escape" && setSelected(null)}>
+      <div className="web" ref={box} role="group" aria-label="Our brands and the products under each. Tap a brand to see its products." onClick={(e) => { if (e.target === e.currentTarget || e.target === canvas.current) setSelected(null); }} onKeyDown={(e) => e.key === "Escape" && setSelected(null)}>
         <canvas ref={canvas} aria-hidden="true" />
         {nodes.filter((n) => n.name).map((n) => (
-          <button key={n.id} type="button" className={`pn k${n.kind}${n.faint ? " faint" : ""}`} aria-pressed={selected === n.id} ref={(b) => { if (b) labels.current.set(n.id, b); else labels.current.delete(n.id); }} onClick={() => pick(n.id)}>{n.name}</button>
+          <button key={n.id} type="button" data-node={n.id} className={`pn k${n.kind}`} aria-pressed={selected === n.id} ref={(b) => { if (b) labels.current.set(n.id, b); else labels.current.delete(n.id); }} onClick={() => pick(n.id)}>{n.name}</button>
         ))}
       </div>
       <div className="webinfo" aria-live="polite">
         {info ? (
           <>
-            <p><b>{info.n.name}</b> {info.label}: {info.related.join(", ")}</p>
-            {info.listed ? <Link className="btn" to={info.to}>See products <Icon name="arrow" /></Link>
-              : <a className="btn wa" target="_blank" rel="noopener" href={whatsappLink(generalMessage(info.n.name))}><Icon name="chat" />Ask on WhatsApp</a>}
+            <p>{info.n.kind === 2 ? <><b>{info.n.name}</b>: {info.lines.join(", ")}</> : <><b>{info.n.name}</b> from {info.brand.name}</>}</p>
+            <Link className="btn" to={info.to}>{info.n.kind === 2 ? "See all products" : "View and enquire"} <Icon name="arrow" /></Link>
           </>
-        ) : <p>Tap a category or brand to trace its connections.</p>}
+        ) : <p>Tap a brand to see the products we supply under it.</p>}
       </div>
     </div>
   );

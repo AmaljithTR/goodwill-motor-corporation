@@ -1,6 +1,6 @@
 /**
  * Business facts used across the site.
- * The phone numbers were read from the shop signboard photo and are NOT yet confirmed by the customer.
+ * The two landline/mobile numbers match the signboard and the distributor flyer; the third mobile is from the customer's presentation.
  */
 export const site = {
   name: "Goodwill Motor Corporation",
@@ -9,6 +9,7 @@ export const site = {
   phones: [
     { label: "+91 484 7965816", tel: "+914847965816" },
     { label: "+91 96457 65816", tel: "+919645765816" },
+    { label: "+91 94006 66765", tel: "+919400666765" },
   ],
   whatsapp: "919645765816",
   email: "goodwillmotorcorporation@gmail.com",

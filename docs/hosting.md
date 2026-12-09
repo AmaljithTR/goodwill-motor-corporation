@@ -37,6 +37,6 @@ Vercel's free Hobby plan is for non-commercial use. A demo is fine; the live bus
 - **React Router is pinned to 7.18.x.** The Vercel adapter supports only React Router 7. Do not upgrade to 8 until the adapter does.
 - **`@cloudflare/vite-plugin` is pinned to 1.x.** Version 2 dropped `wrangler.jsonc` support and targets React Router 8.
 - **D1 and R2 do not exist on Vercel.** The demo uses the built-in sample catalogue. The admin and live data slice needs Cloudflare (or a different store for the demo).
-- **Real deploys on both hosts are not yet tested.** Builds and local runs are: Cloudflare via `wrangler dev` (the Workers runtime) and Node, with the same 18 browser tests on both (`npm run test:e2e`, set `BASE_URL`).
+- **Real deploys on both hosts are not yet tested.** Builds and local runs are: Cloudflare via `wrangler dev` (the Workers runtime) and Node, with the same 22 browser tests on both (`npm run test:e2e`, set `BASE_URL`).
 - **Dev-only audit warnings:** 3 moderate `ajv` advisories come through the Vercel adapter at build time, with no upstream fix yet.
 - **Contact numbers are unconfirmed.** They were read from a signboard photo; confirm in `apps/web/app/lib/site.ts`.

@@ -2,12 +2,12 @@ import { describe, expect, it } from "vitest";
 import { mailLink, productMessage, telLink, whatsappLink } from "./enquiry";
 
 describe("enquiry links", () => {
-  it("prefills WhatsApp with the product and part number, safely encoded", () => {
-    const url = whatsappLink(productMessage("Timing belt & kit", "SAMPLE-1001"));
+  it("prefills WhatsApp with the product and brand, safely encoded", () => {
+    const url = whatsappLink(productMessage("Timing belt & kit", "Gates"));
     expect(url.startsWith("https://wa.me/919645765816?text=")).toBe(true);
     const text = decodeURIComponent(url.split("text=")[1]);
     expect(text).toContain("Timing belt & kit");
-    expect(text).toContain("SAMPLE-1001");
+    expect(text).toContain("Gates");
     expect(url).not.toContain("&kit");
   });
   it("builds mail and phone links", () => {

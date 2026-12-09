@@ -3,7 +3,7 @@ import { site } from "~/lib/site";
 import { Icon } from "./Icon";
 import { ThemeToggle } from "./ThemeToggle";
 
-const links = [["Products", "/catalog"], ["Brands", "/brands"], ["About", "/about"], ["Contact", "/contact"]] as const;
+const links = [["Brands", "/brands"], ["Products", "/products"], ["About", "/about"], ["Contact", "/contact"]] as const;
 
 export function Header() {
   return (
@@ -14,9 +14,9 @@ export function Header() {
           <nav aria-label="Main" className="nav">
             {links.map(([label, to]) => <NavLink key={to} to={to} prefetch="intent">{label}</NavLink>)}
           </nav>
-          <Form action="/catalog" className="mini-search" role="search">
+          <Form action="/products" className="mini-search" role="search">
             <Icon name="search" />
-            <input name="q" type="search" placeholder="Search parts" aria-label="Search parts" autoComplete="off" />
+            <input name="q" type="search" placeholder="Search products" aria-label="Search products" autoComplete="off" />
           </Form>
           <ThemeToggle />
           <details className="menu">

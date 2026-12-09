@@ -8,8 +8,8 @@ export const mailLink = (subject: string, body: string) =>
 
 export const telLink = (tel: string) => `tel:${tel}`;
 
-export const productMessage = (name: string, partNumber: string) =>
-  `Hello, I would like to enquire about ${name} (part number ${partNumber}). Is it available, and what is the price?`;
+export const productMessage = (name: string, brand: string) =>
+  `Hello, I would like to enquire about ${name} (${brand}). Is it available, and what is the price?`;
 
 export const generalMessage = (what?: string) =>
   what ? `Hello, I am looking for: ${what}.` : "Hello, I am looking for a part.";

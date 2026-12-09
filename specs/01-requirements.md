@@ -7,19 +7,19 @@
 ## Public site
 | Page | Contents |
 |---|---|
-| Home | Search, categories, authorised brands, about summary, contact |
-| Catalogue | Category > sub-category > product; filter by brand; sort; pagination for large lists |
-| Search | By name, part number (spaces and hyphens ignored), brand, category; suggestions while typing |
-| Product | Photos, part number, brand, description, specifications, related items, enquiry buttons |
-| Brands | One page per brand with its products |
-| About | Company story, why choose us |
+| Home | Search, brand logo wall, brand network, why choose us, contact |
+| Products | Every product from every brand in one list; filter by brand; pagination for large lists |
+| Search | By product name or brand (spaces and hyphens ignored), including alternative brand names such as AEPL or Toyo; suggestions while typing |
+| Product | Photos, brand, description, specifications, part number when known, more from the same brand, enquiry buttons |
+| Brands | A page of all brand logos, and one page per brand with the products under it. There are no categories: the structure is brand, then product |
+| About | About us, vision and mission (text from the customer's presentation). Authorisation certificates and awards when the customer supplies the photos |
 | Contact | Address, map link, phones, WhatsApp, email, business hours |
 | Privacy, Terms, Warranty and returns | Customer-approved wording |
 | Page not found | Search box and contact options |
 
 ## Enquiry
 - Call: `tel:` link. Email: `mailto:` with subject and part number filled in.
-- WhatsApp: `wa.me` link with a ready message naming the product, part number and page link.
+- WhatsApp: `wa.me` link with a ready message naming the product and brand (and part number when known).
 - **Enquiry list**: collect several parts and send them in one WhatsApp or email message. Kept on the buyer's device; no account.
 
 ## Admin portal (staff only)
@@ -29,12 +29,12 @@ A separate application on its own address (for example `admin.<domain>`), not li
 
 **Roles**
 - Owner: everything, including prices, voiding receipts, business details and the staff list.
-- Staff: products (without price changes), categories, creating and printing receipts.
+- Staff: products (without price changes), creating and printing receipts.
 - The exact split is to be confirmed (open question 15).
 
-**Products, categories, brands**
+**Products and brands**
 - Create, read, update, archive and restore products. Permanent delete only from archived.
-- Create, rename and delete categories, sub-categories and brands; deletion is blocked while in use.
+- Create, rename and delete brands (name, logo); deletion is blocked while the brand has products.
 - Several photos per product, resized automatically; reorder and remove. Draft or published status.
 - A staff-only price per product, used on receipts and never shown on the public site.
 - CSV import (preview and per-row errors before saving) and export.

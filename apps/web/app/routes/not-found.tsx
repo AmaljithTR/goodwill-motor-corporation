@@ -9,8 +9,8 @@ export default function NotFound() {
   return (
     <section className="wrap page-head">
       <h1>We could not find that page</h1>
-      <p>The link may be old. Search our catalogue or ask us directly.</p>
-      <p className="row"><Link className="btn" to="/catalog">Search parts</Link><a className="btn wa" target="_blank" rel="noopener" href={whatsappLink(generalMessage())}>Ask on WhatsApp</a></p>
+      <p>The link may be old. Browse our brands or ask us directly.</p>
+      <p className="row"><Link className="btn" to="/products">Search products</Link><a className="btn wa" target="_blank" rel="noopener" href={whatsappLink(generalMessage())}>Ask on WhatsApp</a></p>
     </section>
   );
 }
