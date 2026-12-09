@@ -260,3 +260,6 @@ body:has(.pbar) .fab{display:none}
   .hero .cta-row>*{flex:0 1 auto;min-width:0}
   .hero .cta-row .btn{min-height:40px;padding:0 14px;font-size:13px;gap:6px;white-space:nowrap}.hero .cta-row .btn svg{width:16px;height:16px}
 }
+
+/* Scroll cue stays visible on phones, with room under the content. */
+@media(max-width:900px){.scroll{display:block;bottom:18px}.hero .wrap{padding-bottom:84px}}
