@@ -253,8 +253,8 @@ test.describe("phone layout", () => {
     await expect(page.locator(".dock")).toBeVisible();
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     const dock = await page.locator(".fab").boundingBox();
-    const credit = await page.locator("footer .legal").last().boundingBox();
-    expect(credit!.y + credit!.height).toBeLessThan(dock!.y);
+    const credit = await page.locator("footer .legal p").last().boundingBox();
+    expect(credit!.x + credit!.width).toBeLessThan(dock!.x);
   });
 
   test("buttons and links are big enough to tap (44px)", async ({ page }) => {
@@ -269,6 +269,24 @@ test.describe("phone layout", () => {
       });
       expect(small, path).toEqual([]);
     }
+  });
+
+  test("footer is compact: two columns, email button, and every link works", async ({ page }) => {
+    await page.goto("/brands");
+    const foot = page.locator("footer");
+    await foot.scrollIntoViewIfNeeded();
+    const explore = await foot.locator("nav").boundingBox();
+    const talk = await foot.getByRole("heading", { name: "Talk to us" }).boundingBox();
+    expect(Math.abs(explore!.y - (talk!.y - 2))).toBeLessThan(30);
+    expect(talk!.x).toBeGreaterThan(150);
+    const box = await foot.boundingBox();
+    expect(box!.height).toBeLessThan(640);
+    await expect(foot.locator(".mail-m")).toBeVisible();
+    await expect(foot.locator(".mail-d")).toBeHidden();
+    const hrefs = await foot.locator("nav a").evaluateAll((a) => a.map((x) => x.getAttribute("href")));
+    expect(hrefs).toEqual(["/", "/brands", "/products", "/about", "/contact"]);
+    await foot.locator("nav").getByRole("link", { name: "Products" }).click();
+    await expect(page).toHaveURL(/\/products$/);
   });
 
   test("home shows the brand wall straight under the hero search, in three columns", async ({ page }) => {

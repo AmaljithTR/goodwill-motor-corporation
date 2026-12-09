@@ -164,3 +164,21 @@ html{-webkit-tap-highlight-color:transparent}
   .pager{gap:12px}.pager a{padding:12px 18px;min-height:44px;display:inline-flex;align-items:center}
   .dock{right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}.fab{width:56px;height:56px}
 }
+
+/* footer on phones: logo and address on top, two tidy columns, email as one wide button */
+.foot .mail-m{display:none}
+@media(max-width:640px){
+  .foot{margin-top:8px;padding:28px 0 calc(20px + env(safe-area-inset-bottom))}
+  .foot .wrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}
+  .foot .wrap>div:first-child{grid-column:1/-1}
+  .foot img{height:44px}
+  .foot .wrap>div:first-child p{margin:8px 0 0;font-size:15px;color:var(--soft)}
+  .foot h2{font-size:13px;font-weight:600;color:var(--soft);margin:0 0 2px;letter-spacing:.01em}
+  .foot nav a,.foot .wrap>div:nth-child(3) a{padding:0;min-height:44px;display:flex;align-items:center;font-size:15px;color:var(--ink)}
+  .foot .wrap>div:nth-child(3) a.mail-d{display:none}
+  .foot .mail-m{display:flex;grid-column:1/-1;justify-content:center;align-items:center;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:12px;font-size:14px;color:var(--ink);overflow-wrap:anywhere;text-align:center}
+  .foot .wrap.legal{display:block;margin-top:18px;padding:14px 76px 0 0;border-top:1px solid var(--line);font-size:13px}
+  .foot .legal p{margin:0 0 2px;color:var(--soft)}
+  .foot .legal a{display:inline;min-height:0;padding:0;font-size:inherit}
+  body:has(.pbar) .foot{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+}
