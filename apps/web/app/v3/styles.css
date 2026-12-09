@@ -263,3 +263,12 @@ body:has(.pbar) .fab{display:none}
 
 /* Scroll cue stays visible on phones, with room under the content. */
 @media(max-width:900px){.scroll{display:block;bottom:18px}.hero .wrap{padding-bottom:84px}}
+
+/* "Looking for something specific?" block on phones: WhatsApp full width, Call and Email as an equal pair. */
+@media(max-width:700px){
+  .cta .cta-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+  .cta .cta-row>*:first-child{grid-column:1/-1}
+  .cta .cta-row>*:first-child>.btn,.cta .cta-row>.btn,.cta .cta-row .btn{width:100%;min-height:46px;padding:0 14px;font-size:15px}
+  .cta .cta-row>*:first-child{display:block!important;width:100%!important}
+}
+.page section.wrap+.sec{padding-top:clamp(40px,5vw,64px)!important}
