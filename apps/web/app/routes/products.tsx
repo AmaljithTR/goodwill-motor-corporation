@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Form, Link } from "react-router";
 import { getCatalogue } from "@goodwill/catalogue";
 import type { Route } from "./+types/products";
@@ -40,6 +41,11 @@ function href(base: Filters, change: Filters) {
 
 export default function Products({ loaderData }: Route.ComponentProps) {
   const { result, brands, current, heading } = loaderData;
+  useEffect(() => {
+    const el = document.querySelector<HTMLElement>(".filters a[aria-current]");
+    const row = el?.closest("ul");
+    if (el && row && row.scrollWidth > row.clientWidth) row.scrollTo({ left: Math.max(0, el.offsetLeft - 20), behavior: "auto" });
+  }, [current.brand]);
   return (
     <>
       <section className="wrap page-head">

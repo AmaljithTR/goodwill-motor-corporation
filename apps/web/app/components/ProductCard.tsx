@@ -9,7 +9,7 @@ export function ProductCard({ p, showBrand = true }: { p: ProductView; showBrand
         <div className="stage"><PartArt seed={seedOf(p.slug + p.brandSlug)} /></div>
         <h3>{p.name}</h3>
         {showBrand && <p className="meta">{p.brandName}</p>}
-        <span className="btn line">View and enquire</span>
+        <span className="btn line"><span className="lg">View and enquire</span><span className="sm">Enquire</span></span>
       </Link>
     </li>
   );

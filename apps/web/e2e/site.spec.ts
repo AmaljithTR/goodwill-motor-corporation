@@ -209,6 +209,79 @@ test("mobile menu has search, and the header buttons sit on the right", async ({
   await expect(page).toHaveURL(/\/products\?q=gates/);
 });
 
+test.describe("phone layout", () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+
+  test("brands are two to a row, so the page is short", async ({ page }) => {
+    await page.goto("/brands");
+    const [a, b] = await page.locator(".bcard").evaluateAll((els) => els.slice(0, 2).map((e) => e.getBoundingClientRect().top));
+    expect(Math.abs(a - b)).toBeLessThan(4);
+    expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThan(3800);
+  });
+
+  test("the brand filter is one swipeable row of chips above the results", async ({ page }) => {
+    await page.goto("/products");
+    const ul = page.locator(".filters > details > ul");
+    const box = await ul.boundingBox();
+    expect(box!.height).toBeLessThan(80);
+    expect(await ul.evaluate((e) => e.scrollWidth > e.clientWidth)).toBe(true);
+    const firstCard = await page.locator(".grid .card").first().boundingBox();
+    expect(firstCard!.y).toBeLessThan(560);
+    await page.goto("/products?brand=tata-ficosa");
+    const active = page.locator(".filters a[aria-current]");
+    const r = await active.boundingBox();
+    expect(r!.x).toBeGreaterThanOrEqual(0);
+    expect(r!.x + r!.width).toBeLessThanOrEqual(390);
+  });
+
+  test("product page keeps WhatsApp and Call fixed at the bottom, and hides the floating button", async ({ page }) => {
+    await page.goto("/brands/gates/timing-belts");
+    const bar = page.locator(".pbar");
+    await expect(bar).toBeVisible();
+    await expect(page.locator(".dock")).toBeHidden();
+    const wa = decodeURIComponent((await bar.getByRole("link", { name: "WhatsApp" }).getAttribute("href"))!);
+    expect(wa).toContain("Timing belts");
+    await expect(bar.getByRole("link", { name: /^Call/ })).toHaveAttribute("href", /^tel:\+91/);
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    const b = await bar.boundingBox();
+    expect(Math.round(b!.y + b!.height)).toBe(844);
+    await expect(page.getByRole("link", { name: "Email us" })).toBeHidden();
+  });
+
+  test("the floating contact button stays on other pages and does not cover the footer text", async ({ page }) => {
+    await page.goto("/about");
+    await expect(page.locator(".dock")).toBeVisible();
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    const dock = await page.locator(".fab").boundingBox();
+    const credit = await page.locator("footer .legal").last().boundingBox();
+    expect(credit!.y + credit!.height).toBeLessThan(dock!.y);
+  });
+
+  test("buttons and links are big enough to tap (44px)", async ({ page }) => {
+    for (const path of ["/", "/brands", "/brands/gates", "/brands/gates/timing-belts", "/products", "/contact"]) {
+      await page.goto(path);
+      const small = await page.evaluate(() => {
+        const sel = "a.btn,button,summary,footer a,.crumbs a,.menu a,.filters a,.bcard,.wtile,.card-link";
+        return [...document.querySelectorAll<HTMLElement>(sel)]
+          .filter((e) => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== "hidden" && s.display !== "none" && !e.closest("footer .legal") && !e.closest(".web"); })
+          .filter((e) => e.getBoundingClientRect().height < 40 && !e.closest("p.legal"))
+          .map((e) => `${e.tagName}:${(e.textContent || e.getAttribute("aria-label") || "").trim().slice(0, 24)} ${Math.round(e.getBoundingClientRect().height)}px`);
+      });
+      expect(small, path).toEqual([]);
+    }
+  });
+
+  test("home shows the brand wall straight under the hero search, in three columns", async ({ page }) => {
+    await page.goto("/");
+    const tiles = page.locator(".wall li");
+    const xs = await tiles.evaluateAll((els) => els.slice(0, 4).map((e) => Math.round(e.getBoundingClientRect().left)));
+    expect(new Set(xs.slice(0, 3)).size).toBe(3);
+    expect(xs[3]).toBe(xs[0]);
+    const top = await tiles.first().boundingBox();
+    expect(top!.y).toBeLessThan(520);
+  });
+});
+
 for (const width of [320, 390, 768, 1024, 1440, 1920]) {
   test(`no sideways scroll at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });

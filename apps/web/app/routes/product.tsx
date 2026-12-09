@@ -54,6 +54,10 @@ export default function Product({ loaderData }: Route.ComponentProps) {
           </div>
         </div>
       </section>
+      <div className="pbar">
+        <a className="btn wa" target="_blank" rel="noopener" href={whatsappLink(msg)}><Icon name="chat" />WhatsApp</a>
+        <a className="btn line" href={telLink(site.phones[0].tel)} aria-label={`Call ${site.phones[0].label}`}><Icon name="phone" />Call</a>
+      </div>
       {related.length > 0 && (
         <section className="wrap related"><h2>More from {p.brandName}</h2><ul className="grid">{related.map((r) => <ProductCard key={r.slug} p={r} showBrand={false} />)}</ul></section>
       )}
